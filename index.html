@@ -85,6 +85,12 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #frame .e:hover{background:#fff6dc}
 #frame .last{animation:sew .3s}@keyframes sew{0%{transform:scale(1.35) rotate(5deg)}60%{transform:scale(.94)}}
 #frame .hit::before{border:3px solid #fff}
+/* a finished word lights up letter by letter */
+#frame .glow{z-index:2}#frame .glow b{animation:lit 1s ease-out var(--d) both}
+#frame .glow::after{content:"";position:absolute;inset:-4px;border:5px solid #fff;border-radius:9px;box-shadow:0 0 0 3px var(--ink);opacity:0;animation:ring 1s ease-out var(--d)}
+@keyframes lit{0%{transform:none;background:#fff8e6}25%{transform:scale(1.4) rotate(-6deg);background:#ffe14d}65%{transform:scale(1.2);background:#ffe14d}100%{transform:none;background:#fff8e6}}
+@keyframes ring{20%,65%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#frame .glow b{background:#ffe14d}}
 #frame i{font:900 17px/1 Nunito,sans-serif;display:grid;place-items:center;color:var(--hot);border-radius:8px;min-height:28px}
 #frame .got{background:var(--ink);color:#fff}#frame .pop{animation:sew .45s}
 #news{min-height:28px;text-align:center;font-weight:800;font-size:19px}
@@ -178,19 +184,20 @@ const n=dayNo(),d=get('patchword-day',null);$('go').textContent=n in hist?"See t
 function start(daily){const n=dayNo(),d=daily&&get('patchword-day',null);
  S=d&&d.n===n?d:{daily,n,i:daily?((n-1)%DAYS+DAYS)%DAYS:DAYS+pn++%(QUILTS.length-DAYS),b:Array(16).fill(null),k:0};if(!daily)put('patchword-prac',pn);
  Q=QUILTS[S.i];if(S.k>15)return end();view('play');draw(-1,S.k?'Welcome back.':'Start anywhere.')}
-function draw(last,news,fresh=[]){const r=read(S.b),hit=new Set(r.flatMap(x=>x?x.at:[]));
+function draw(last,news,fresh=[]){const r=read(S.b),hit=new Set(r.flatMap(x=>x?x.at:[])),glow=new Map();
+ fresh.forEach(j=>r[j].at.forEach((i,n)=>glow.has(i)||glow.set(i,n)));
  $('pts').textContent=total(S.b);$('news').textContent=news;
  const q=Q[1].slice(S.k);$('hand').innerHTML=`<span>${16-S.k} left</span>`+(q[0]?patch(q[0],'now'):'')+(q[1]?patch(q[1]):'<span></span>')+(q[2]?patch(q[2]):'');
  $('hand').setAttribute('aria-label',q[0]?`Holding ${q[0]}. Next: ${[...q.slice(1,3)].join(', ')}`:'');
  let h='';const badge=j=>`<i class="${r[j]?'got':''} ${fresh.includes(j)?'pop':''}">${r[j]?r[j].v:''}</i>`;
  for(let y=0;y<4;y++){for(let x=0;x<4;x++){const i=y*4+x,c=S.b[i],a=`Row ${y+1}, column ${x+1}, `;
-  h+=c?`<div class="p ${fab(c)} ${hit.has(i)?'hit':''} ${i===last?'last':''}" role="img" aria-label="${a+c}" style="font-size:clamp(28px,9vw,40px)"><b>${c.toUpperCase()}</b></div>`:`<button class="e" data-i="${i}" aria-label="${a}empty"></button>`}h+=badge(y)}
+  h+=c?`<div class="p ${fab(c)} ${hit.has(i)?'hit':''} ${i===last?'last':''} ${glow.has(i)?'glow':''}" role="img" aria-label="${a+c}" style="font-size:clamp(28px,9vw,40px);--d:${(glow.get(i)??0)*90}ms"><b>${c.toUpperCase()}</b></div>`:`<button class="e" data-i="${i}" aria-label="${a}empty"></button>`}h+=badge(y)}
  for(let x=0;x<4;x++)h+=badge(4+x);$('frame').innerHTML=h}
 const CH=['Nice.','Lovely.','Sweet.','Look at you.'];
 function place(i){if(!S||S.k>15||S.b[i])return;const was=read(S.b);S.b[i]=Q[1][S.k++];const now=read(S.b),fresh=now.map((x,j)=>x&&x.w!==was[j]?.w?j:-1).filter(j=>j>=0);
  tone(330+S.k*8,0,.1);fresh.forEach((j,k)=>{(now[j].v===10?[523,659,784,1047]:[523,659]).forEach((f,m)=>tone(f,.08+k*.3+m*.07))});
  save();draw(i,fresh.length?fresh.map(j=>now[j].w.toUpperCase()).join(' and ')+(fresh.some(j=>now[j].v===10)?'! '+CH[S.k%4]:'.'):'',fresh);
- if(S.k>15){if(S.daily){hist[S.n]=total(S.b);put('patchword-hist',hist)}const me=S;setTimeout(()=>{if(S===me&&!$('play').hidden)end()},1100)}
+ if(S.k>15){if(S.daily){hist[S.n]=total(S.b);put('patchword-hist',hist)}const me=S;setTimeout(()=>{if(S===me&&!$('play').hidden)end()},fresh.length?1900:1000)}
  else $('frame').querySelector('.e')?.focus({preventScroll:true})}
 const squares=()=>{const n=Array(16).fill(0);read(S.b).forEach(x=>x?.at.forEach(i=>n[i]++));return[0,4,8,12].map(r=>n.slice(r,r+4).map(x=>['⬜','🟨','🟥'][x]).join('')).join('\n')};
 const share=()=>S.daily?`I got ${total(S.b)} out of 80 on today's Patchword!\n${squares()}\nI think you'd love it. We get the same letters every day. Can you beat me?\n${myLink()}`:`I got ${total(S.b)} out of 80 on a Patchword practice quilt!\n${squares()}\nI think you'd love it. There's a new one every day.\n${HOME}`;
