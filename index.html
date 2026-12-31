@@ -54,7 +54,6 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .board li{display:grid;grid-template-columns:26px 1fr auto;align-items:center;font-weight:800;font-size:18px;padding:7px 10px;border-radius:9px;background:#fff8e6}
 .board li.me{background:var(--ink);color:#fff3d1}.board li span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board p{text-align:center;font-size:16px;margin-top:8px}
-.ask{display:flex;gap:8px;margin-bottom:8px}.ask input{flex:1;font:800 18px Nunito,sans-serif;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff;min-height:50px}
 .how{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}
 </style>
 <main id="home">
@@ -100,23 +99,28 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 <style>
 #end{max-width:480px;margin:auto;padding:18px 16px 36px;text-align:center}
-#score{font:400 84px/1 Caprasimo,Georgia,serif}#score small{font-size:30px}
-#verdict{font-size:21px;font-weight:800;margin:4px 0 16px}
-.quilt{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#fff3d1;padding:3px;width:min(76%,270px);margin:0 auto 14px;transform:rotate(-2deg);box-shadow:0 8px 0 #40173c22;font-size:30px}
+#score{font:400 clamp(26px,7.7vw,40px)/1.1 Caprasimo,Georgia,serif}#score b{font-weight:400;font-size:1.7em;color:var(--hot)}
+#verdict{font-size:19px;font-weight:800;margin:2px 0 14px}
+.quilt{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#fff3d1;padding:3px;width:min(56%,220px);margin:0 auto 14px;transform:rotate(-2deg);box-shadow:0 8px 0 #40173c22;font-size:30px}
 .quilt .off{opacity:.42}
 .words{font-weight:800;margin-bottom:18px;text-wrap:balance}
 #perfect{background:var(--ink);color:#fff3d1;margin:22px -16px;padding:20px 16px 22px}
 #perfect h2{font:400 26px/1.1 Caprasimo,Georgia,serif;margin-bottom:4px}#perfect button{margin-top:12px}#perfect .quilt{margin-top:16px;background:#5d2c57}#perfect .words{margin:0}
 #shareBox{white-space:pre-line;background:var(--soft);border-radius:12px;padding:12px;width:min(100%,330px);overflow-wrap:anywhere;margin:0 auto 18px;line-height:1.3;user-select:all;-webkit-user-select:all}
-#share{width:min(100%,330px);min-height:60px;font-size:21px;margin-bottom:18px}#remind{margin-bottom:12px}#remT .row{margin:10px 0}.fine{font-size:15px}
+#mine{font-size:25px;margin-bottom:22px}
+#tell{background:var(--hot);color:#fff;border-radius:18px;padding:18px 16px;margin-bottom:18px}#tell h2{font:400 25px/1.15 Caprasimo,Georgia,serif;margin-bottom:4px}
+#tell p{margin-bottom:14px}#tell input{display:block;width:100%;margin:0 0 8px;font:800 18px Nunito,sans-serif;color:var(--ink);text-align:center;background:#fff;border:0;border-radius:12px;padding:10px;min-height:50px}
+#share{width:100%;min-height:62px;font-size:22px;background:var(--ink);color:#fff}#tell #shareBox{color:var(--ink);margin:12px 0 0;width:100%}#remind{margin-bottom:12px}#remT .row{margin:10px 0}.fine{font-size:15px}
 #stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:15px}#stats b{display:block;font:400 30px/1.1 Caprasimo,Georgia,serif}
 #next{margin-top:14px;font-weight:800}
 </style>
 <main id="end" hidden>
-<p id="score"></p><p id="verdict"></p>
-<div class="quilt" id="mine"></div><p class="words" id="mineW"></p>
-<button class="main" id="share">Send to friends</button>
-<p id="shareBox" hidden></p>
+<h2 id="score"></h2><p id="verdict"></p>
+<div class="quilt" id="mine"></div>
+<section id="tell"><h2>Know someone who'd love this?</h2><p>Share it with them and play together every day.</p>
+<input id="nameIn" maxlength="14" autocomplete="given-name" placeholder="Your first name" aria-label="Your first name, so they know it's from you">
+<button id="share"></button><p id="shareBox" hidden></p></section>
+<p class="words" id="mineW"></p>
 <section class="board" id="endBoard"></section>
 <section id="remind"><button id="remB">Remind me every day</button><div id="remT" hidden><p>When do you like to play?</p><div class="row" id="times"></div><p class="fine">This adds a daily reminder to your phone's calendar.</p></div></section>
 <div class="row" id="more"><button id="again">Practice</button><button id="homeB">Home</button></div>
@@ -162,15 +166,13 @@ const rpc=(f,b)=>fetch(API+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:KEY,
 async function sync(){if(!API)return;const day=dayNo();try{
  if(me.name&&day in hist){myCircle();await rpc('submit_score',{p_id:me.id,p_secret:me.secret,p_name:me.name,p_day:day,p_score:hist[day],p_circles:me.circles})}
  if(me.circles.length)for(const x of await rpc('get_board',{p_circles:me.circles,p_day:day}))addPal(day,x.id,x.name,x.score);boards()}catch{}}
-function board(el,ask){const day=dayNo(),rows=Object.values(pals[day]??{}).map(p=>({...p}));if(day in hist)rows.push({name:me.name||'You',score:hist[day],me:1});
+function board(el){const day=dayNo(),rows=Object.values(pals[day]??{}).map(p=>({...p}));if(day in hist)rows.push({name:me.name||'You',score:hist[day],me:1});
  rows.sort((a,b)=>b.score-a.score);el.replaceChildren();el.hidden=!rows.length;if(!rows.length)return;
  const add=(t,x,to=el)=>{const n=document.createElement(t);if(x!==undefined)n.textContent=x;to.append(n);return n};
  add('h2',"Who's played today");
- if(ask&&!me.name){const f=add('form');f.className='ask';const i=add('input','',f);i.id='nameIn';i.maxLength=14;i.placeholder='Your first name';i.autocomplete='given-name';i.setAttribute('aria-label','Your first name');const b=add('button','Add me',f);b.className='main';
-  f.onsubmit=e=>{e.preventDefault();const v=tidy(i.value);if(!v)return i.focus();me.name=v;put('patchword-me',me);boards();sync()}}
  const ol=add('ol');let rank=0;rows.forEach((p,k)=>{if(!k||p.score<rows[k-1].score)rank=k+1;const li=add('li',undefined,ol);if(p.me)li.className='me';add('span',rank,li);add('span',p.name,li);add('span',p.score,li)});
- if(rows.length===1&&rows[0].me)add('p','Just you so far. Send it to a friend.')}
-const boards=()=>{board($('homeBoard'),false);if(!$('nameIn')||document.activeElement!==$('nameIn'))board($('endBoard'),true)};
+ if(rows.length===1&&rows[0].me)add('p','Just you so far. When a friend shares back, open their link and they will show up here.')}
+const boards=()=>{board($('homeBoard'));board($('endBoard'))};
 function home(){$('tag').textContent=dare&&!(dayNo() in hist)?`${dare.name} scored ${dare.score} today. Can you beat it?`:'Sixteen letters, dealt one at a time. Sew them into words.';boards();sync();
 const n=dayNo(),d=get('patchword-day',null);$('go').textContent=n in hist?"See today's quilt":d?.n===n&&d.k?'Keep sewing':"Play today's quilt";
  $('homeStat').textContent='Quilt '+n+(streak()?', '+streak()+'-day streak':'');view('home')}
@@ -192,12 +194,12 @@ function place(i){if(!S||S.k>15||S.b[i])return;const was=read(S.b);S.b[i]=Q[1][S
  if(S.k>15){if(S.daily){hist[S.n]=total(S.b);put('patchword-hist',hist)}const me=S;setTimeout(()=>{if(S===me&&!$('play').hidden)end()},1100)}
  else $('frame').querySelector('.e')?.focus({preventScroll:true})}
 const squares=()=>{const n=Array(16).fill(0);read(S.b).forEach(x=>x?.at.forEach(i=>n[i]++));return[0,4,8,12].map(r=>n.slice(r,r+4).map(x=>['⬜','🟨','🟥'][x]).join('')).join('\n')};
-const share=()=>S.daily?`Patchword ${S.n}: ${total(S.b)}/80\n${squares()}\nCan you beat me?\n${myLink()}`:`Patchword practice: ${total(S.b)}/80\n${squares()}\n${HOME}`;
+const share=()=>S.daily?`I got ${total(S.b)} out of 80 on today's Patchword!\n${squares()}\nI think you'd love it. We get the same letters every day. Can you beat me?\n${myLink()}`:`I got ${total(S.b)} out of 80 on a Patchword practice quilt!\n${squares()}\nI think you'd love it. There's a new one every day.\n${HOME}`;
 const list=b=>read(b).filter(Boolean).sort((a,b)=>b.v-a.v).map(x=>x.w.toUpperCase()).join(', ');
 function end(){view('end');const s=total(S.b),hit=new Set(read(S.b).flatMap(x=>x?x.at:[]));
- $('score').innerHTML=s+'<small> of 80</small>';$('verdict').textContent=s===80?'Perfect. Frame it.':s>=60?'Best in show':s>=46?'Blue ribbon':s>=34?'Beautiful work':s>=22?'Warm and cozy':'A bit threadbare';
+ $('score').innerHTML=`You got <b>${s}</b> out of 80!`;$('nameIn').value=me.name;$('nameIn').hidden=!!me.name;$('verdict').textContent=s===80?'Perfect. Frame it.':s>=60?'Best in show':s>=46?'Blue ribbon':s>=34?'Beautiful work':s>=22?'Warm and cozy':'A bit threadbare';
  $('mine').innerHTML=S.b.map((c,i)=>patch(c,hit.has(i)?'':'off')).join('');$('mineW').textContent=list(S.b)||'No words this time.';
- $('shareBox').hidden=true;$('share').textContent='Send to friends';$('endBoard').hidden=$('remind').hidden=!S.daily;if(S.daily){boards();sync()}
+ $('shareBox').hidden=true;$('share').textContent='Share Patchword';$('endBoard').hidden=$('remind').hidden=!S.daily;if(S.daily){boards();sync()}
  if(!S.daily)$('endBoard').hidden=true;$('perfect').hidden=s===80;$('perfQ').hidden=true;$('reveal').hidden=false;const p=[...Q[0]];$('perf').innerHTML=p.map(c=>patch(c)).join('');$('perfW').textContent=list(p);
  const v=Object.values(hist);$('stats').innerHTML=[[v.length,'Played'],[streak(),'Streak'],[v.length?Math.max(...v):0,'Best'],[v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0,'Average']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');tick()}
 function tick(){const d=new Date(),s=Math.ceil((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/6e4);$('next').textContent=`New letters in ${s/60|0}h ${s%60}m`}
@@ -206,9 +208,10 @@ $('frame').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(
 $('go').onclick=()=>start(true);$('prac').onclick=$('again').onclick=()=>start(false);$('back').onclick=$('homeB').onclick=home;
 $('reveal').onclick=()=>{$('perfQ').hidden=false;$('reveal').hidden=true};
 const sl=()=>$('snd').textContent=sound?'Sound on':'Sound off';$('snd').onclick=()=>{sound=!sound;put('patchword-snd',sound);sl()};sl();
-$('share').onclick=async()=>{const text=share(),b=$('share');
+$('share').onclick=async()=>{const v=tidy($('nameIn').value);if(v&&v!==me.name){me.name=v;put('patchword-me',me);$('nameIn').hidden=true;boards()}
+ const text=share(),b=$('share');
  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(text);b.textContent='Copied. Paste it to a friend'}catch{$('shareBox').textContent=text;$('shareBox').hidden=false;getSelection().selectAllChildren($('shareBox'));b.textContent='Copy the text below'}};
+ try{await navigator.clipboard.writeText(text);b.textContent='Copied! Paste it to them'}catch{$('shareBox').textContent=text;$('shareBox').hidden=false;getSelection().selectAllChildren($('shareBox'));b.textContent='Copy the text below'}};
 /* reminders: iPhones and computers open a calendar file, Android opens Google Calendar */
 $('remB').onclick=()=>{$('remT').hidden=false;$('remB').hidden=true};
 $('times').innerHTML=[['8am','08','8 am'],['noon','12','Noon'],['8pm','20','8 pm']].map(([f,h,t])=>{const d=new Date();d.setDate(d.getDate()+1);const y=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
