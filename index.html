@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patchword</title>
+<meta name="description" content="Sixteen letters, dealt one at a time. Sew them into words. A new quilt every day.">
+<meta property="og:title" content="Patchword">
+<meta property="og:description" content="Sixteen letters, dealt one at a time. Sew them into words. A new quilt every day.">
+<meta property="og:url" content="https://btgrant.github.io/patchword/">
+<meta name="theme-color" content="#ffd976">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{--bg:#ffd976;--ink:#40173c;--soft:#ffecb8;--hot:#e8452f;--plum:#7a2a63}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:600 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+button{font:900 18px/1.1 Nunito,system-ui,sans-serif;border:0;border-radius:12px;min-height:50px;padding:12px 20px;cursor:pointer;background:var(--soft);color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.main{background:var(--hot);color:#fff}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+[hidden]{display:none!important}
+/* fabric patches */
+.p{--a:#e8452f;--b:#ff8b6b;position:relative;display:grid;place-items:center;background-color:var(--a);border-radius:5px;aspect-ratio:1}
+.p::before{content:"";position:absolute;inset:4px;border:2px dashed #ffffffb0;border-radius:4px}
+.p b{position:relative;width:62%;aspect-ratio:1;border-radius:50%;background:#fff8e6;color:var(--ink);display:grid;place-items:center;font:400 1em/1 Caprasimo,Georgia,serif}
+.f0{background-image:radial-gradient(var(--b) 22%,#0000 24%);background-size:14px 14px}
+.f1{--a:#2a7d8c;--b:#53a9b3;background-image:repeating-linear-gradient(45deg,var(--b) 0 5px,#0000 5px 12px)}
+.f2{--a:#7a2a63;--b:#a4548a;background-image:linear-gradient(90deg,var(--b) 50%,#0000 0),linear-gradient(var(--b) 50%,#0000 0);background-size:16px 16px;background-blend-mode:multiply}
+.f3{--a:#f07aa0;--b:#ffb4c8;background-image:radial-gradient(circle at 25% 25%,var(--b) 16%,#0000 18%),radial-gradient(circle at 75% 75%,var(--b) 16%,#0000 18%);background-size:20px 20px}
+.f4{--a:#3f8f5a;--b:#74b985;background-image:repeating-linear-gradient(0deg,var(--b) 0 3px,#0000 3px 11px),repeating-linear-gradient(90deg,var(--b) 0 3px,#0000 3px 11px)}
+.f5{--a:#f08a24;--b:#ffc06a;background-image:repeating-linear-gradient(-45deg,var(--b) 0 3px,#0000 3px 9px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{min-height:100%;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+#hero{display:grid;grid-template-columns:repeat(7,clamp(66px,17.5vw,124px));gap:3px;background:#fff3d1;padding:3px;transform:rotate(-3deg);margin:-26px 0 22px;box-shadow:0 14px 0 #40173c22}
+#hero .p{font-size:clamp(28px,8vw,56px)}
+.intro{max-width:480px;padding:0 18px 28px;text-align:center}
+.intro .tag{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:16px}
+#homeStat{margin:10px 0 16px;font-weight:800}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}
+</style>
+<main id="home">
+<div id="hero" role="heading" aria-level="1" aria-label="Patchword"></div>
+<div class="intro">
+<p class="tag">Sixteen letters, dealt one at a time. Sew them into words.</p>
+<div class="row"><button class="main" id="go">Play today's quilt</button><button id="prac">Practice</button></div>
+<p id="homeStat"></p>
+<ul class="how">
+<li><b>Tap a square</b> to sew in the letter you're holding. It stays where you put it.</li>
+<li><b>Spell across and down.</b> A four-letter word scores 10. A three-letter word scores 4.</li>
+<li><b>Everyone gets the same letters.</b> See who sews the best quilt.</li>
+</ul>
+</div>
+</main>
+
+<style>
+#play{min-height:100%;max-width:440px;margin:auto;padding:4px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.bar button{background:none;min-height:44px;padding:8px 4px;font-size:16px}
+#pts{font:400 34px/1 Caprasimo,Georgia,serif}
+#hand{display:flex;align-items:flex-end;justify-content:center;gap:12px;min-height:92px}
+#hand .p{width:52px;font-size:24px}#hand .now{width:90px;font-size:42px;animation:deal .25s ease-out}
+#hand span{font-size:15px;font-weight:800;padding-bottom:4px;width:52px}
+@keyframes deal{from{transform:translateX(50px) scale(.7);opacity:.3}}
+#frame{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 34px;gap:4px;align-self:center;width:min(100%,calc(100vh - 262px + 34px));min-width:min(100%,290px)}
+#frame button{min-height:0;padding:0;font-size:clamp(28px,9vw,40px);width:100%}
+#frame .e{background:var(--soft);border:2px dashed #c98f2f;border-radius:5px;aspect-ratio:1}
+#frame .e:hover{background:#fff6dc}
+#frame .last{animation:sew .3s}@keyframes sew{0%{transform:scale(1.35) rotate(5deg)}60%{transform:scale(.94)}}
+#frame .hit::before{border:3px solid #fff}
+#frame i{font:900 17px/1 Nunito,sans-serif;display:grid;place-items:center;color:var(--hot);border-radius:8px;min-height:28px}
+#frame .got{background:var(--ink);color:#fff}#frame .pop{animation:sew .45s}
+#news{min-height:28px;text-align:center;font-weight:800;font-size:19px}
+</style>
+<main id="play" hidden>
+<div class="bar"><button id="back">Back</button><span id="pts" aria-live="polite">0</span><button id="snd"></button></div>
+<div id="hand"></div>
+<div id="frame"></div>
+<p id="news" role="status"></p>
+</main>
+
+<style>
+#end{max-width:480px;margin:auto;padding:18px 16px 36px;text-align:center}
+#score{font:400 84px/1 Caprasimo,Georgia,serif}#score small{font-size:30px}
+#verdict{font-size:21px;font-weight:800;margin:4px 0 16px}
+.quilt{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#fff3d1;padding:3px;width:min(76%,270px);margin:0 auto 14px;transform:rotate(-2deg);box-shadow:0 8px 0 #40173c22;font-size:30px}
+.quilt .off{opacity:.42}
+.words{font-weight:800;margin-bottom:18px;text-wrap:balance}
+#perfect{background:var(--ink);color:#fff3d1;margin:22px -16px;padding:20px 16px 22px}
+#perfect h2{font:400 26px/1.1 Caprasimo,Georgia,serif;margin-bottom:4px}#perfect button{margin-top:12px}#perfect .quilt{margin-top:16px;background:#5d2c57}#perfect .words{margin:0}
+#shareBox{white-space:pre-line;background:var(--soft);border-radius:12px;padding:12px;width:min(100%,330px);overflow-wrap:anywhere;margin:14px auto 0;line-height:1.3;user-select:all;-webkit-user-select:all}
+#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:15px}#stats b{display:block;font:400 30px/1.1 Caprasimo,Georgia,serif}
+#next{margin-top:14px;font-weight:800}
+</style>
+<main id="end" hidden>
+<p id="score"></p><p id="verdict"></p>
+<div class="quilt" id="mine"></div><p class="words" id="mineW"></p>
+<div class="row"><button class="main" id="share">Copy result</button><button id="again">Practice</button><button id="homeB">Home</button></div>
+<p id="shareBox"></p>
+<section id="perfect"><h2>There was a perfect quilt</h2><p>These same letters can make eight four-letter words, for 80.</p><button id="reveal">Show me</button><div id="perfQ" hidden><div class="quilt" id="perf"></div><p class="words" id="perfW"></p></div></section>
+<div id="stats"></div><p id="next"></p>
+</main>
+
+<script src="words.js"></script>
+<script src="quilts.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),DAYS=365;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const dayNo=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,31))/864e5)+1};
+let S=null,Q=null,hist=get('patchword-hist',{}),pn=get('patchword-prac',0),sound=get('patchword-snd',true);
+/* eight lines: four rows, then four columns */
+const LINES=[0,1,2,3].map(r=>[0,1,2,3].map(c=>r*4+c)).concat([0,1,2,3].map(c=>[0,1,2,3].map(r=>r*4+c)));
+function read(b){return LINES.map(l=>{const t=l.map(i=>b[i]||'.').join('');
+ if(WORDS.has(t))return{w:t,v:10,at:l};if(WORDS.has(t.slice(0,3)))return{w:t.slice(0,3),v:4,at:l.slice(0,3)};if(WORDS.has(t.slice(1)))return{w:t.slice(1),v:4,at:l.slice(1)};return null})}
+const total=b=>read(b).reduce((a,x)=>a+(x?x.v:0),0);
+const fab=c=>'f'+(c.charCodeAt()*7+1)%6,patch=(c,k='')=>`<div class="p ${fab(c)} ${k}"><b>${c.toUpperCase()}</b></div>`;
+let ac;const tone=(f,t=0,d=.22)=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.16,n+.01);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch{}};
+const view=v=>{for(const x of['home','play','end'])$(x).hidden=x!==v;scrollTo(0,0)};
+const save=()=>{if(S.daily)put('patchword-day',S)};
+const streak=()=>{let n=dayNo(),s=0;if(!(n in hist))n--;while(n in hist){s++;n--}return s};
+function home(){const n=dayNo(),d=get('patchword-day',null);$('go').textContent=n in hist?"See today's quilt":d?.n===n&&d.k?'Keep sewing':"Play today's quilt";
+ $('homeStat').textContent='Quilt '+n+(streak()?', '+streak()+'-day streak':'');view('home')}
+function start(daily){const n=dayNo(),d=daily&&get('patchword-day',null);
+ S=d&&d.n===n?d:{daily,n,i:daily?((n-1)%DAYS+DAYS)%DAYS:DAYS+pn++%(QUILTS.length-DAYS),b:Array(16).fill(null),k:0};if(!daily)put('patchword-prac',pn);
+ Q=QUILTS[S.i];if(S.k>15)return end();view('play');draw(-1,S.k?'Welcome back.':'Start anywhere.')}
+function draw(last,news,fresh=[]){const r=read(S.b),hit=new Set(r.flatMap(x=>x?x.at:[]));
+ $('pts').textContent=total(S.b);$('news').textContent=news;
+ const q=Q[1].slice(S.k);$('hand').innerHTML=`<span>${16-S.k} left</span>`+(q[0]?patch(q[0],'now'):'')+(q[1]?patch(q[1]):'<span></span>')+(q[2]?patch(q[2]):'');
+ $('hand').setAttribute('aria-label',q[0]?`Holding ${q[0]}. Next: ${[...q.slice(1,3)].join(', ')}`:'');
+ let h='';const badge=j=>`<i class="${r[j]?'got':''} ${fresh.includes(j)?'pop':''}">${r[j]?r[j].v:''}</i>`;
+ for(let y=0;y<4;y++){for(let x=0;x<4;x++){const i=y*4+x,c=S.b[i],a=`Row ${y+1}, column ${x+1}, `;
+  h+=c?`<div class="p ${fab(c)} ${hit.has(i)?'hit':''} ${i===last?'last':''}" role="img" aria-label="${a+c}" style="font-size:clamp(28px,9vw,40px)"><b>${c.toUpperCase()}</b></div>`:`<button class="e" data-i="${i}" aria-label="${a}empty"></button>`}h+=badge(y)}
+ for(let x=0;x<4;x++)h+=badge(4+x);$('frame').innerHTML=h}
+const CH=['Nice.','Lovely.','Sweet.','Look at you.'];
+function place(i){if(!S||S.k>15||S.b[i])return;const was=read(S.b);S.b[i]=Q[1][S.k++];const now=read(S.b),fresh=now.map((x,j)=>x&&x.w!==was[j]?.w?j:-1).filter(j=>j>=0);
+ tone(330+S.k*8,0,.1);fresh.forEach((j,k)=>{(now[j].v===10?[523,659,784,1047]:[523,659]).forEach((f,m)=>tone(f,.08+k*.3+m*.07))});
+ save();draw(i,fresh.length?fresh.map(j=>now[j].w.toUpperCase()).join(' and ')+(fresh.some(j=>now[j].v===10)?'! '+CH[S.k%4]:'.'):'',fresh);
+ if(S.k>15){if(S.daily){hist[S.n]=total(S.b);put('patchword-hist',hist)}const me=S;setTimeout(()=>{if(S===me&&!$('play').hidden)end()},1100)}
+ else $('frame').querySelector('.e')?.focus({preventScroll:true})}
+const share=()=>{const n=Array(16).fill(0);read(S.b).forEach(x=>x?.at.forEach(i=>n[i]++));return`Patchword ${S.daily?S.n:'practice'}: ${total(S.b)}/80\n`+[0,4,8,12].map(r=>n.slice(r,r+4).map(x=>['⬜','🟨','🟥'][x]).join('')).join('\n')+'\nhttps://btgrant.github.io/patchword/'};
+const list=b=>read(b).filter(Boolean).sort((a,b)=>b.v-a.v).map(x=>x.w.toUpperCase()).join(', ');
+function end(){view('end');const s=total(S.b),hit=new Set(read(S.b).flatMap(x=>x?x.at:[]));
+ $('score').innerHTML=s+'<small> of 80</small>';$('verdict').textContent=s===80?'Perfect. Frame it.':s>=60?'Best in show':s>=46?'Blue ribbon':s>=34?'Beautiful work':s>=22?'Warm and cozy':'A bit threadbare';
+ $('mine').innerHTML=S.b.map((c,i)=>patch(c,hit.has(i)?'':'off')).join('');$('mineW').textContent=list(S.b)||'No words this time.';
+ $('shareBox').textContent=share();$('share').textContent='Copy result';
+ $('perfect').hidden=s===80;$('perfQ').hidden=true;$('reveal').hidden=false;const p=[...Q[0]];$('perf').innerHTML=p.map(c=>patch(c)).join('');$('perfW').textContent=list(p);
+ const v=Object.values(hist);$('stats').innerHTML=[[v.length,'Played'],[streak(),'Streak'],[v.length?Math.max(...v):0,'Best'],[v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0,'Average']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');tick()}
+function tick(){const d=new Date(),s=Math.ceil((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/6e4);$('next').textContent=`New letters in ${s/60|0}h ${s%60}m`}
+setInterval(()=>{if(!$('end').hidden)tick()},2e4);
+$('frame').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)place(+b.dataset.i)});
+$('go').onclick=()=>start(true);$('prac').onclick=$('again').onclick=()=>start(false);$('back').onclick=$('homeB').onclick=home;
+$('reveal').onclick=()=>{$('perfQ').hidden=false;$('reveal').hidden=true};
+const sl=()=>$('snd').textContent=sound?'Sound on':'Sound off';$('snd').onclick=()=>{sound=!sound;put('patchword-snd',sound);sl()};sl();
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText(share());$('share').textContent='Copied'}catch{getSelection().selectAllChildren($('shareBox'));$('share').textContent='Selected, now copy it'}};
+$('hero').innerHTML=[...'0123450'+'1PATCH2'+'3WORD♥4'+'4501230'].map((c,i)=>/\d/.test(c)?`<div class="p f${c}"></div>`:`<div class="p f${(i*5+2)%6}"><b>${c}</b></div>`).join('');
+home();
+}
+</script>
+</body>
+</html>
