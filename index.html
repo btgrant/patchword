@@ -8,6 +8,10 @@
 <meta property="og:description" content="Sixteen letters, dealt one at a time. Sew them into words. A new quilt every day.">
 <meta property="og:url" content="https://btgrant.github.io/patchword/">
 <meta name="theme-color" content="#ffd976">
+<meta property="og:image" content="https://btgrant.github.io/patchword/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@600;800;900&display=swap">
 <style>
@@ -19,6 +23,7 @@ h1,h2,p{margin:0}
 button{font:900 18px/1.1 Nunito,system-ui,sans-serif;border:0;border-radius:12px;min-height:50px;padding:12px 20px;cursor:pointer;background:var(--soft);color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .main{background:var(--hot);color:#fff}
+.btn{font-weight:900;font-size:18px;background:var(--soft);color:var(--ink);text-decoration:none;border-radius:12px;min-height:50px;padding:13px 20px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 [hidden]{display:none!important}
 /* fabric patches */
@@ -43,14 +48,22 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .intro{max-width:480px;padding:0 18px 28px;text-align:center}
 .intro .tag{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:16px}
 #homeStat{margin:10px 0 16px;font-weight:800}
+.board{background:var(--soft);border-radius:14px;padding:14px 14px 12px;margin:0 0 18px;text-align:left}
+.board h2{font:400 23px/1.1 Caprasimo,Georgia,serif;margin-bottom:8px;text-align:center}
+.board ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.board li{display:grid;grid-template-columns:26px 1fr auto;align-items:center;font-weight:800;font-size:18px;padding:7px 10px;border-radius:9px;background:#fff8e6}
+.board li.me{background:var(--ink);color:#fff3d1}.board li span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board p{text-align:center;font-size:16px;margin-top:8px}
+.ask{display:flex;gap:8px;margin-bottom:8px}.ask input{flex:1;font:800 18px Nunito,sans-serif;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff;min-height:50px}
 .how{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}
 </style>
 <main id="home">
 <div id="hero" role="heading" aria-level="1" aria-label="Patchword"></div>
 <div class="intro">
-<p class="tag">Sixteen letters, dealt one at a time. Sew them into words.</p>
+<p class="tag" id="tag"></p>
 <div class="row"><button class="main" id="go">Play today's quilt</button><button id="prac">Practice</button></div>
 <p id="homeStat"></p>
+<section class="board" id="homeBoard" hidden></section>
 <ul class="how">
 <li><b>Tap a square</b> to sew in the letter you're holding. It stays where you put it.</li>
 <li><b>Spell across and down.</b> A four-letter word scores 10. A three-letter word scores 4.</li>
@@ -94,15 +107,19 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .words{font-weight:800;margin-bottom:18px;text-wrap:balance}
 #perfect{background:var(--ink);color:#fff3d1;margin:22px -16px;padding:20px 16px 22px}
 #perfect h2{font:400 26px/1.1 Caprasimo,Georgia,serif;margin-bottom:4px}#perfect button{margin-top:12px}#perfect .quilt{margin-top:16px;background:#5d2c57}#perfect .words{margin:0}
-#shareBox{white-space:pre-line;background:var(--soft);border-radius:12px;padding:12px;width:min(100%,330px);overflow-wrap:anywhere;margin:14px auto 0;line-height:1.3;user-select:all;-webkit-user-select:all}
+#shareBox{white-space:pre-line;background:var(--soft);border-radius:12px;padding:12px;width:min(100%,330px);overflow-wrap:anywhere;margin:0 auto 18px;line-height:1.3;user-select:all;-webkit-user-select:all}
+#share{width:min(100%,330px);min-height:60px;font-size:21px;margin-bottom:18px}#remind{margin-bottom:12px}#remT .row{margin:10px 0}.fine{font-size:15px}
 #stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:15px}#stats b{display:block;font:400 30px/1.1 Caprasimo,Georgia,serif}
 #next{margin-top:14px;font-weight:800}
 </style>
 <main id="end" hidden>
 <p id="score"></p><p id="verdict"></p>
 <div class="quilt" id="mine"></div><p class="words" id="mineW"></p>
-<div class="row"><button class="main" id="share">Copy result</button><button id="again">Practice</button><button id="homeB">Home</button></div>
-<p id="shareBox"></p>
+<button class="main" id="share">Send to friends</button>
+<p id="shareBox" hidden></p>
+<section class="board" id="endBoard"></section>
+<section id="remind"><button id="remB">Remind me every day</button><div id="remT" hidden><p>When do you like to play?</p><div class="row" id="times"></div><p class="fine">This adds a daily reminder to your phone's calendar.</p></div></section>
+<div class="row" id="more"><button id="again">Practice</button><button id="homeB">Home</button></div>
 <section id="perfect"><h2>There was a perfect quilt</h2><p>These same letters can make eight four-letter words, for 80.</p><button id="reveal">Show me</button><div id="perfQ" hidden><div class="quilt" id="perf"></div><p class="words" id="perfW"></p></div></section>
 <div id="stats"></div><p id="next"></p>
 </main>
@@ -125,7 +142,37 @@ let ac;const tone=(f,t=0,d=.22)=>{if(!sound)return;try{ac??=new AudioContext();a
 const view=v=>{for(const x of['home','play','end'])$(x).hidden=x!==v;scrollTo(0,0)};
 const save=()=>{if(S.daily)put('patchword-day',S)};
 const streak=()=>{let n=dayNo(),s=0;if(!(n in hist))n--;while(n in hist){s++;n--}return s};
-function home(){const n=dayNo(),d=get('patchword-day',null);$('go').textContent=n in hist?"See today's quilt":d?.n===n&&d.k?'Keep sewing':"Play today's quilt";
+/* ---------- friends ----------
+   Everyone has a circle code. A shared link carries the circle, day, score, name and player id, so opening it
+   puts that friend on your board. With API set, scores also save online and the board fills in by itself. */
+const HOME='https://btgrant.github.io/patchword/',API='',KEY='';
+const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+let me=get('patchword-me',null);if(!me){me={id:rid(8),secret:rid(24),name:'',circles:[]};put('patchword-me',me)}
+let pals=get('patchword-pals',{}),dare=null;
+const tidy=t=>String(t).replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,14);
+const myCircle=()=>{if(!me.circles.length){me.circles=[rid(8)];put('patchword-me',me)}return me.circles[0]};
+const myLink=()=>HOME+'#'+[myCircle(),S.n,total(S.b),me.id,encodeURIComponent(me.name||'A friend').replace(/\./g,'%2E')].join('.');
+function addPal(day,id,name,score){if(id===me.id)return;(pals[day]??={})[id]={name:tidy(name)||'A friend',score};for(const d in pals)if(+d<day-7)delete pals[d];put('patchword-pals',pals)}
+function openLink(){const m=/^#([a-z2-9]{8})\.(\d{1,5})\.(\d{1,2})\.([a-z2-9]{8})\.(.{1,140})$/.exec(location.hash);if(!m)return;
+ try{history.replaceState(null,'',location.pathname)}catch{}
+ let name;try{name=decodeURIComponent(m[5])}catch{return}const day=+m[2],score=+m[3];if(score>80||day>dayNo()+1)return;
+ if(!me.circles.includes(m[1])){me.circles.push(m[1]);me.circles=me.circles.slice(-5);put('patchword-me',me)}
+ if(m[4]!==me.id){addPal(day,m[4],name,score);if(day===dayNo())dare={name:tidy(name)||'A friend',score}}}
+const rpc=(f,b)=>fetch(API+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw r.status;return r.status===204?null:r.json()});
+async function sync(){if(!API)return;const day=dayNo();try{
+ if(me.name&&day in hist){myCircle();await rpc('submit_score',{p_id:me.id,p_secret:me.secret,p_name:me.name,p_day:day,p_score:hist[day],p_circles:me.circles})}
+ if(me.circles.length)for(const x of await rpc('get_board',{p_circles:me.circles,p_day:day}))addPal(day,x.id,x.name,x.score);boards()}catch{}}
+function board(el,ask){const day=dayNo(),rows=Object.values(pals[day]??{}).map(p=>({...p}));if(day in hist)rows.push({name:me.name||'You',score:hist[day],me:1});
+ rows.sort((a,b)=>b.score-a.score);el.replaceChildren();el.hidden=!rows.length;if(!rows.length)return;
+ const add=(t,x,to=el)=>{const n=document.createElement(t);if(x!==undefined)n.textContent=x;to.append(n);return n};
+ add('h2',"Who's played today");
+ if(ask&&!me.name){const f=add('form');f.className='ask';const i=add('input','',f);i.id='nameIn';i.maxLength=14;i.placeholder='Your first name';i.autocomplete='given-name';i.setAttribute('aria-label','Your first name');const b=add('button','Add me',f);b.className='main';
+  f.onsubmit=e=>{e.preventDefault();const v=tidy(i.value);if(!v)return i.focus();me.name=v;put('patchword-me',me);boards();sync()}}
+ const ol=add('ol');let rank=0;rows.forEach((p,k)=>{if(!k||p.score<rows[k-1].score)rank=k+1;const li=add('li',undefined,ol);if(p.me)li.className='me';add('span',rank,li);add('span',p.name,li);add('span',p.score,li)});
+ if(rows.length===1&&rows[0].me)add('p','Just you so far. Send it to a friend.')}
+const boards=()=>{board($('homeBoard'),false);if(!$('nameIn')||document.activeElement!==$('nameIn'))board($('endBoard'),true)};
+function home(){$('tag').textContent=dare&&!(dayNo() in hist)?`${dare.name} scored ${dare.score} today. Can you beat it?`:'Sixteen letters, dealt one at a time. Sew them into words.';boards();sync();
+const n=dayNo(),d=get('patchword-day',null);$('go').textContent=n in hist?"See today's quilt":d?.n===n&&d.k?'Keep sewing':"Play today's quilt";
  $('homeStat').textContent='Quilt '+n+(streak()?', '+streak()+'-day streak':'');view('home')}
 function start(daily){const n=dayNo(),d=daily&&get('patchword-day',null);
  S=d&&d.n===n?d:{daily,n,i:daily?((n-1)%DAYS+DAYS)%DAYS:DAYS+pn++%(QUILTS.length-DAYS),b:Array(16).fill(null),k:0};if(!daily)put('patchword-prac',pn);
@@ -144,13 +191,14 @@ function place(i){if(!S||S.k>15||S.b[i])return;const was=read(S.b);S.b[i]=Q[1][S
  save();draw(i,fresh.length?fresh.map(j=>now[j].w.toUpperCase()).join(' and ')+(fresh.some(j=>now[j].v===10)?'! '+CH[S.k%4]:'.'):'',fresh);
  if(S.k>15){if(S.daily){hist[S.n]=total(S.b);put('patchword-hist',hist)}const me=S;setTimeout(()=>{if(S===me&&!$('play').hidden)end()},1100)}
  else $('frame').querySelector('.e')?.focus({preventScroll:true})}
-const share=()=>{const n=Array(16).fill(0);read(S.b).forEach(x=>x?.at.forEach(i=>n[i]++));return`Patchword ${S.daily?S.n:'practice'}: ${total(S.b)}/80\n`+[0,4,8,12].map(r=>n.slice(r,r+4).map(x=>['⬜','🟨','🟥'][x]).join('')).join('\n')+'\nhttps://btgrant.github.io/patchword/'};
+const squares=()=>{const n=Array(16).fill(0);read(S.b).forEach(x=>x?.at.forEach(i=>n[i]++));return[0,4,8,12].map(r=>n.slice(r,r+4).map(x=>['⬜','🟨','🟥'][x]).join('')).join('\n')};
+const share=()=>S.daily?`Patchword ${S.n}: ${total(S.b)}/80\n${squares()}\nCan you beat me?\n${myLink()}`:`Patchword practice: ${total(S.b)}/80\n${squares()}\n${HOME}`;
 const list=b=>read(b).filter(Boolean).sort((a,b)=>b.v-a.v).map(x=>x.w.toUpperCase()).join(', ');
 function end(){view('end');const s=total(S.b),hit=new Set(read(S.b).flatMap(x=>x?x.at:[]));
  $('score').innerHTML=s+'<small> of 80</small>';$('verdict').textContent=s===80?'Perfect. Frame it.':s>=60?'Best in show':s>=46?'Blue ribbon':s>=34?'Beautiful work':s>=22?'Warm and cozy':'A bit threadbare';
  $('mine').innerHTML=S.b.map((c,i)=>patch(c,hit.has(i)?'':'off')).join('');$('mineW').textContent=list(S.b)||'No words this time.';
- $('shareBox').textContent=share();$('share').textContent='Copy result';
- $('perfect').hidden=s===80;$('perfQ').hidden=true;$('reveal').hidden=false;const p=[...Q[0]];$('perf').innerHTML=p.map(c=>patch(c)).join('');$('perfW').textContent=list(p);
+ $('shareBox').hidden=true;$('share').textContent='Send to friends';$('endBoard').hidden=$('remind').hidden=!S.daily;if(S.daily){boards();sync()}
+ if(!S.daily)$('endBoard').hidden=true;$('perfect').hidden=s===80;$('perfQ').hidden=true;$('reveal').hidden=false;const p=[...Q[0]];$('perf').innerHTML=p.map(c=>patch(c)).join('');$('perfW').textContent=list(p);
  const v=Object.values(hist);$('stats').innerHTML=[[v.length,'Played'],[streak(),'Streak'],[v.length?Math.max(...v):0,'Best'],[v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0,'Average']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');tick()}
 function tick(){const d=new Date(),s=Math.ceil((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/6e4);$('next').textContent=`New letters in ${s/60|0}h ${s%60}m`}
 setInterval(()=>{if(!$('end').hidden)tick()},2e4);
@@ -158,9 +206,18 @@ $('frame').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(
 $('go').onclick=()=>start(true);$('prac').onclick=$('again').onclick=()=>start(false);$('back').onclick=$('homeB').onclick=home;
 $('reveal').onclick=()=>{$('perfQ').hidden=false;$('reveal').hidden=true};
 const sl=()=>$('snd').textContent=sound?'Sound on':'Sound off';$('snd').onclick=()=>{sound=!sound;put('patchword-snd',sound);sl()};sl();
-$('share').onclick=async()=>{try{await navigator.clipboard.writeText(share());$('share').textContent='Copied'}catch{getSelection().selectAllChildren($('shareBox'));$('share').textContent='Selected, now copy it'}};
+$('share').onclick=async()=>{const text=share(),b=$('share');
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text);b.textContent='Copied. Paste it to a friend'}catch{$('shareBox').textContent=text;$('shareBox').hidden=false;getSelection().selectAllChildren($('shareBox'));b.textContent='Copy the text below'}};
+/* reminders: iPhones and computers open a calendar file, Android opens Google Calendar */
+$('remB').onclick=()=>{$('remT').hidden=false;$('remB').hidden=true};
+$('times').innerHTML=[['8am','08','8 am'],['noon','12','Noon'],['8pm','20','8 pm']].map(([f,h,t])=>{const d=new Date();d.setDate(d.getDate()+1);const y=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+ const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Play Patchword')+'&details='+encodeURIComponent(HOME)+`&dates=${y}T${h}0000/${y}T${h}0500&recur=RRULE:FREQ%3DDAILY`;
+ return`<a class="btn" href="${/Android/i.test(navigator.userAgent)?g:'remind-'+f+'.ics'}">${t}</a>`}).join('');
+addEventListener('hashchange',()=>{openLink();if(!$('home').hidden)home();else boards()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden&&$('play').hidden)sync()},30000);
 $('hero').innerHTML=[...'0123450'+'1PATCH2'+'3WORD♥4'+'4501230'].map((c,i)=>/\d/.test(c)?`<div class="p f${c}"></div>`:`<div class="p f${(i*5+2)%6}"><b>${c}</b></div>`).join('');
-home();
+openLink();home();
 }
 </script>
 </body>
