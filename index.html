@@ -64,7 +64,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <section class="board" id="homeBoard" hidden></section>
 <ul class="how">
 <li><b>Tap a square</b> to sew in the letter you're holding. It stays where you put it.</li>
-<li><b>Spell across and down.</b> A four-letter word scores 10. A three-letter word scores 4.</li>
+<li><b>Spell across and down.</b> Each four-letter word scores 10. Shorter words don't count.</li>
 <li><b>Everyone gets the same letters.</b> See who sews the best quilt.</li>
 </ul>
 </div>
@@ -144,7 +144,7 @@ let S=null,Q=null,hist=get('patchword-hist',{}),pn=get('patchword-prac',0),sound
 /* eight lines: four rows, then four columns */
 const LINES=[0,1,2,3].map(r=>[0,1,2,3].map(c=>r*4+c)).concat([0,1,2,3].map(c=>[0,1,2,3].map(r=>r*4+c)));
 function read(b){return LINES.map(l=>{const t=l.map(i=>b[i]||'.').join('');
- if(WORDS.has(t))return{w:t,v:10,at:l};if(WORDS.has(t.slice(0,3)))return{w:t.slice(0,3),v:4,at:l.slice(0,3)};if(WORDS.has(t.slice(1)))return{w:t.slice(1),v:4,at:l.slice(1)};return null})}
+ return WORDS.has(t)?{w:t,v:10,at:l}:null})}
 const total=b=>read(b).reduce((a,x)=>a+(x?x.v:0),0);
 const fab=c=>'f'+(c.charCodeAt()*7+1)%6,patch=(c,k='')=>`<div class="p ${fab(c)} ${k}"><b>${c.toUpperCase()}</b></div>`;
 let ac;const tone=(f,t=0,d=.22)=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.16,n+.01);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch{}};
@@ -203,7 +203,7 @@ const squares=()=>{const n=Array(16).fill(0);read(S.b).forEach(x=>x?.at.forEach(
 const share=()=>S.daily?`I got ${total(S.b)} out of 80 on today's Patchword!\n${squares()}\nI think you'd love it. We get the same letters every day. Can you beat me?\n${myLink()}`:`I got ${total(S.b)} out of 80 on a Patchword practice quilt!\n${squares()}\nI think you'd love it. There's a new one every day.\n${HOME}`;
 const list=b=>read(b).filter(Boolean).sort((a,b)=>b.v-a.v).map(x=>x.w.toUpperCase()).join(', ');
 function end(){view('end');const s=total(S.b),hit=new Set(read(S.b).flatMap(x=>x?x.at:[]));
- $('score').innerHTML=`You got <b>${s}</b> out of 80!`;$('nameIn').value=me.name;$('nameIn').hidden=!!me.name;$('verdict').textContent=s===80?'Perfect. Frame it.':s>=60?'Best in show':s>=46?'Blue ribbon':s>=34?'Beautiful work':s>=22?'Warm and cozy':'A bit threadbare';
+ $('score').innerHTML=`You got <b>${s}</b> out of 80!`;$('nameIn').value=me.name;$('nameIn').hidden=!!me.name;$('verdict').textContent=s===80?'Perfect. Frame it.':s>=50?'Best in show':s>=40?'Blue ribbon':s>=30?'Beautiful work':s>=20?'Warm and cozy':s>=10?'A good start':'A fresh quilt tomorrow';
  $('mine').innerHTML=S.b.map((c,i)=>patch(c,hit.has(i)?'':'off')).join('');$('mineW').textContent=list(S.b)||'No words this time.';
  $('shareBox').hidden=true;$('share').textContent='Share Patchword';$('endBoard').hidden=$('remind').hidden=!S.daily;if(S.daily){boards();sync()}
  if(!S.daily)$('endBoard').hidden=true;$('perfect').hidden=s===80;$('perfQ').hidden=true;$('reveal').hidden=false;const p=[...Q[0]];$('perf').innerHTML=p.map(c=>patch(c)).join('');$('perfW').textContent=list(p);
@@ -226,6 +226,8 @@ $('times').innerHTML=[['8am','08','8 am'],['noon','12','Noon'],['8pm','20','8 pm
 addEventListener('hashchange',()=>{openLink();if(!$('home').hidden)home();else boards()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden&&$('play').hidden)sync()},30000);
 $('hero').innerHTML=[...'0123450'+'1PATCH2'+'3WORD♥4'+'4501230'].map((c,i)=>/\d/.test(c)?`<div class="p f${c}"></div>`:`<div class="p f${(i*5+2)%6}"><b>${c}</b></div>`).join('');
+/* a quilt finished under the old scoring is rescored, so the score screen and the board agree */
+{const d=get('patchword-day',null);if(d?.k>15&&d.n in hist){hist[d.n]=total(d.b);put('patchword-hist',hist)}}
 openLink();home();
 }
 </script>

@@ -1,220 +1,183 @@
-/* Words that score: three and four letters. */
-const WORDS=new Set(`aah aahs aal aals aas aba abac abas abb abba abbe abbs abed abet abid able ably abri abs abut aby abye abys acai acca ace aced acer aces ach ache achy
-acid acme acne acre act acta acts acyl adaw add adds addy adit ado ados adry ads adz adze aeon aero aery aesc afar aff affy afro aft aga agar agas age
-aged agee agen ager ages agha agin agio aglu agly agma ago agog agon ags ague aha ahed ahem ahi ahis ahoy ahs aia aias aid aida aide aids aiga ail
-ails aim aims ain aine ains air airn airs airt airy ais ait aits aitu ajar ajee aka akas ake aked akee akes akin ala alae alan alap alar alas alay alb
-alba albe albs alco ale alec alee alef ales alew alf alfa alfs alga alif alit alko alky all alls ally alma alme alms alod aloe aloo alow alp alps als
-also alt alto alts alu alum alus ama amah amas ambo ame amen ames ami amia amid amie amin amir amis amla ammo amok amp amps amu amus amyl ana anan
-anas ance and ands ane anes anew anga ani anil anis ankh ann anna anno anns anoa anon anow ans ansa ant anta ante anti ants any apay ape aped aper
-apes apex apo apod apos app apps apse apso apt apts aqua arak arar arb arba arbs arc arch arco arcs ard ards are area ared areg ares aret arew arf
-arfs argh aria arid aril aris ark arks arle arm arms army arna arow arpa ars arsy art arti arts arty arum arvo ary aryl asar asci asea ash ashy ask
-asks asp asps atap ate ates atma atoc atok atom atop ats att atua aua auas aue auf aufs auk auks aula auld aune aunt aura auto ava aval avas ave avel
-aver aves avid avo avos avow awa away awdl awe awed awee awes awfy awk awks awl awls awn awns awny awol awry axal axe axed axel axes axil axis axle
-axon ayah aye ayes ayin ayre ays ayu ayus azan azo azon azym baa baal baas baba babe babu baby bac bach back bacs bad bade bads bael baff baft bag
-bagh bags bah baht bahu bail bait baju bake bal bald bale balk ball balm bals balu bam bams ban banc band bane bang bani bank bans bant bap baps bapu
-bar barb bard bare barf bark barm barn barp bars bas base bash bask bass bast bat bate bath bats batt baud bauk baur bawd bawl bawn bawr bay baye bays
-bayt bead beak beam bean bear beat beau beck bed bede beds bedu bee beef been beep beer bees beet beg bego begs bein bel bell bels belt bema ben bend
-bene beni benj bens bent bere berg berk berm bes best bet beta bete beth bets bevy bey beys bez bhai bhat bhel bhut bias bib bibb bibs bice bid bide
-bidi bids bien bier biff big biga bigg bigs bike bile bilk bill bima bin bind bine bing bink bins bint bio biog bios bird birk birl biro birr bis bise
-bish bisk bist bit bite bito bits bitt biz bize blab blad blae blag blah blam blat blaw blay bleb bled blee blet blew bley blin blip blit blob bloc
-blog blot blow blub blue blur boa boab boak boar boas boat bob boba bobs bock bod bode bods body boep boet boff bog bogs bogy boh boho bohs boi boil
-bois bok boke boko boks bola bold bole boll bolo bolt boma bomb bon bona bond bone bong bonk bony boo booh book bool boom boon boor boos boot bop bops
-bor bora bord bore bork borm born bors bort bos bosh bosk boss bot bota bote both bots bott bouk boun bout bow bowl bowr bows box boxy boy boyf boyg
-boyo boys bozo brad brae brag brak bran bras brat braw bray bred bree brei bren brer brew brey brie brig brik brim brin brio bris brit bro brod brog
-broo bros brow brr brrr bru brus brut brux buat bub buba bubo bubs bubu buck bud buda budi budo buds buff bufo bug bugs buhl buhr buik buke bulb bulk
-bull bum bumf bump bums bun buna bund bung bunk bunn buns bunt buoy bur bura burb burd burg burk burl burn burp burr burs bury bus bush busk buss bust
-busy but bute buts buy buys buzz byde bye byes byke byre byrl bys byte caa caas cab caba cabs caca cack cad cade cadi cads cafe caff cag cage cags
-cagy caid cain cake caky calf calk call calm calo calp calx cam cama came camo camp cams can cane cang cann cans cant cany cap capa cape caph capi
-capo caps car carb card care cark carl carn carp carr cars cart casa case cash cask cast cat cate cats cauf cauk caul caum caup cava cave cavy caw
-cawk caws cay cays caz ceas ceca cede cedi cee cees ceil cel cell cels celt cens cent cep cepe ceps cere cero cert cess cete cha chad chai chal cham
-chao chap char chas chat chav chaw chay che chef cher chew chez chi chia chib chic chid chik chin chip chis chit chiv chiz choc chog chon chop chou
-chow chub chug chum chur chut ciao cid cide cids ciel cig cigs cill cine cion cire cirl cis cist cit cite cito cits city cive clad clag clam clan clap
-clat claw clay clef cleg clem clew clip clit clod clog clon clop clot clou clow cloy club clue cly coal coat coax cob cobb cobs coca coch coco cod
-coda code cods coed coff coft cog cogs coho coif coil coin coir coit coke coky col cola cold cole coll cols colt coly coma comb come comm comp coms
-con cond cone conf coni conk conn cons cony coo coof cook cool coom coop coos coot cop cope cops copy cor cord core corf cork corm corn cors cory cos
-cose cosh coss cost cosy cot cote coth cots cott coup cour cove cow cowk cowl cowp cows cowy cox coxa coxy coy coys coz coze cozy crab crag cram cran
-craw cray cred cree crem crew cria crib crim cris crit croc crog crop crow cru crud crue crus crux cry cub cube cubs cud cuds cue cued cues cuff cuif
-cuit cuke cull culm cult cums cup cups cur curb curd cure curf curl curn curr curs curt cush cusk cusp cuss cut cute cuts cuz cwm cwms cyan cyma cyme
-cyst cyte czar daal dab dabs dace dack dad dada dado dads dae daes daff daft dag dags dah dahl dahs dais dak daks dal dale dali dals dalt dam dame
-damp dams dan dang dank dans dant dap daps darb dare darg dari dark darn dart das dash data date dato daub daud daur daut davy daw dawd dawk dawn daws
-dawt day days daze deaf deal dean dear deaw deb debe debs debt deck deco dee deed deek deem deen deep deer dees deet deev def defi defo deft defy deg
-degs degu dei deid deif deil deke del dele delf deli dell delo dels delt deme demo demy den dene deni dens dent deny dere derm dern dero derv desi
-desk deus dev deva devs dew dews dewy dex dexy dey deys dhak dhal dhol dhow dial dib dibs dice dich dict did dido didy die dieb diel diet dif diff
-difs dig digs dika dill dim dime dimp dims din dine ding dink dino dins dint diol dip dips dipt dire dirk dirl dirt dis disa disc dish disk diss dit
-dita dite dits ditt ditz div diva dive divi divo divs dixi dixy diya djin doab doat dob dobs doby doc dock doco docs dod dodo dods doe doek doen doer
-does dof doff dog doge dogs dogy doh dohs doit dojo dol dole doll dols dolt dom dome doms domy don dona done dong dons doo doob dook dool doom doon
-door doos dop dopa dope dops dopy dor dorb dore dork dorm dorp dorr dors dort dory dos dose dosh doss dost dot dote doth dots doty douc douk doum doun
-doup dour dout doux dove dow dowd dowf dowl down dowp dows dowt doxy doy doys doze dozy drab drac drad drag dram drap drat draw dray dree dreg drek
-drew drey drib drip drop drow drub drug drum dry drys dso dsos duad dual duan duar dub dubs duce duci duck duct dud dude duds due dued duel dues duet
-duff dug dugs duh dui duit duka duke dule dull duly duma dumb dump dun dune dung dunk duns dunt duo duos dup dupe dups dura dure durn duro durr dush
-dusk dust duty dux dwam dyad dye dyed dyer dyes dyne dzho dzo dzos each eale ean eans ear eard earl earn ears eas ease east easy eat eath eats eau
-eaus eaux eave ebb ebbs ebon ecad ecce ecco ech eche echo echt eco ecod ecos ecru ecu ecus eddo eddy edge edgy edh edhs edit eds eech eek eel eels
-eely een eery eevn eff effs efs eft efts egad egal eger egg eggs eggy egis egma ego egos ehed ehs eide eik eiks eild eina eine eish eke eked ekes ekka
-elan eld elds elf elfs elhi elk elks ell ells elm elms elmy els else elt elts eme emes emeu emf emfs emic emir emit emma emmy emo emos empt ems emu
-emus emyd emys end ends ene enes enew eng engs enol enow ens enuf envy eoan eon eons eorl epee epha epic epos era eras ere ered eres erev erf erg ergo
-ergs erhu eric erk erks erm ern erne erns eros err errs ers erst eruv eses esky esne espy ess esse est ests eta etas etat etch eten eth ethe eths etic
-etna etui euge eugh euk euks euoi euro eve even ever eves evet evil evo evoe evos ewe ewer ewes ewk ewks ewt ewts exam exec exed exes exit exo exon
-expo exul eyas eye eyed eyen eyer eyes eyne eyot eyra eyre eyry faa faan faas fab fabs face fact fad fade fado fads fady fae faff fah fahs faik fail
-fain fair faix fake fall falx fame fan fand fane fang fank fano fans fap far fard fare farl farm faro fars fas fash fast fat fate fats faun faur faut
-faux fava fave faw fawn faws fax fay fays faze feal fear feat fed feds fee feeb feed feel feen feer fees feet feg fegs feh fehm fehs feis fell felt
-fem feme fems fen fend feni fens fent feod fer fere ferm fern fes fess fest fet feta fete fets fett feu feud feus few fews fey feys fez fiar fiat fib
-fibs fice fico fid fido fids fie fief fier fife fig figo figs fike fiky fil fila file fill film filo fils fin find fine fini fink fino fins fiqh fir
-fire firk firm firn firs fisc fish fisk fist fit fits fitt five fix fixt fiz fizz flab flag flak flam flan flap flat flaw flax flay flea fled flee
-fleg flew flex fley flic flim flip flir flit flix flob floc floe flog flop flor flow flox flu flub flue flus flux fly foal foam fob fobs foci foe foen
-foes fog fogs fogy foh fohn foid foil foin fold folk fon fond fone fons font food fool foot fop fops for fora forb ford fore fork form fort foss fou
-foud foul four fous fowl fox foxy foy foys fozy fra frab frae frag frap fras frat frau fray free fret frib frig fris frit friz fro froe frog from fros
-frow frug fry fub fubs fuci fud fuds fuel fuff fug fugs fugu fuji full fum fume fums fumy fun fund fung funk funs fur furl furr furs fury fusc fuse
-fuss fust futz fuze fuzz fyce fyke fyle fyrd gab gabs gaby gad gade gadi gads gae gaed gaen gaes gaff gag gaga gage gags gaid gain gair gait gajo gak
-gaks gal gala gale gall gals gam gama gamb game gamp gams gamy gan gane gang gans gant gaol gap gape gapo gaps gapy gar garb gare gari gars gart gas
-gasp gast gat gate gath gats gau gaud gaum gaun gaup gaur gaus gave gaw gawd gawk gawp gaws gay gays gaze gazy geal gean gear geat geck ged geds gee
-geed geek geep gees geez geit gel geld gels gelt gem gems gen gena gene gens gent genu geo geos ger gere germ gers gert gest get geta gets geum gey
-ghat ghee ghi ghis gib gibe gibs gid gids gie gied gien gies gif gift gig giga gigs gila gild gill gilt gimp gin ging gink ginn gins gio gios gip gips
-gird girl girn giro girr girt gis gism gist git gite gits give gizz gju gjus glad glam gled glee gleg glei glen gley glia glib glid glim glit glob
-glom glop glow glue glug glum glut gnar gnat gnaw gnow gnu gnus goa goad goaf goal goas goat gob gobi gobo gobs goby god gods goe goel goer goes goey
-goff gogo goji gold gole golf golp gon gone gong gonk gons goo good goof goog gool goon goop goor goos gor gora gore gori gorm gorp gory gos gosh goss
-got goth gouk gout gov govs gowd gowf gowk gowl gown gox grab grad gram gran grat grav gray gree gren grew grex grey grid grig grim grin grip gris
-grit grog grok grot grow grrl grub grue grum guan guar gub gubs guck gude gue gues guff guga guid gul gula gule gulf gull gulp guls guly gum gump gums
-gung gunk gup gups gur gurl gurn gurs guru gus gush gust gut guts guv guvs guy guys gyal gybe gym gymp gyms gyny gyre gyri gyro gyte gyve haaf haar
-habu hack had hade hadj hads hae haed haem haen haes haet haff haft hag hagg hags hah haha hahs haik hail hain hair haj haji hajj haka hake haku hale
-half hall halm halo halt ham hame hams han hand hang hank hant hao haos hap haps hapu hard hare hark harl harm harn haro harp hart has hash hask hasp
-hass hast hat hate hath hats haud hauf haul haut have haw hawk hawm haws hay hays haze hazy head heal heap hear heat hebe hech heck heed heel heft heh
-hehs heid heil heir held hele helm helo help hem heme hemp hems hen hend hens hent hep heps hept her herb herd here herl herm hern hero hers hery hes
-hesp hest het hete heth hets hew hewn hews hex hey heys hic hick hid hide hie hied hies high hike hila hild hili hill hilt him hims hin hind hing hins
-hint hioi hip hips hipt hire his hish hisn hiss hist hit hits hive hiya hizz hmm hoa hoar hoas hoax hob hobo hobs hoc hock hod hods hoed hoer hog hogg
-hogh hogs hoh hoha hohs hoi hoik hoka hoke hoki hold hole holk holm holp hols holt holy hom homa home homs homy hon hond hone hong honk hons hoo hood
-hoof hook hoon hoop hoor hoot hop hope hops hora hore hori horn hors hose hoss host hot hote hots houf hour hout hove how howe howf howk howl hows hox
-hoy hoya hoys hub hubs huck hue hued huer hues huff hug huge hugs hugy huh huhu hui huia huic huis hula hule hulk hull hum huma humf hump hums hun
-hung hunh hunk huns hunt hup hups hurl hurt hush husk huso huss hut huts hwan hwyl hye hyed hyen hyes hyke hyla hyle hymn hyp hype hypo hyps hyte iamb
-ibex ibis ice iced icer ices ich ichs ick icky icon icy ide idea idee idem ides idle idly idol ids idyl iff iffy ifs igad igg iggs iglu ikan ikat ikon
-ilea ilex ilia ilk ilka ilks ill ills illy imam imid immy imp impi imps inby inch info ing ingo ings inia ink inks inky inly inn inns inro ins inti
-into ion ions ios iota ire ired ires irid iris irk irks iron isba ish isit isle ism isms isna iso isos ita itas itch item its iure ivy iwi iwis ixia
-izar jaap jab jabs jack jade jafa jag jaga jagg jags jai jail jak jake jaks jam jamb jams jane jann jape jar jark jarl jarp jars jasp jass jasy jato
-jauk jaup java jaw jaws jaxy jay jays jazy jazz jean jeat jedi jee jeed jeel jeep jeer jees jeez jefe jeff jehu jell jeon jerk jess jest jet jete jets
-jeu jeux jiao jib jibb jibe jibs jiff jig jigs jill jilt jimp jin jink jinn jins jinx jird jive jivy jizz job jobe jobs jock joco joe joes joey jog
-jogs john join joke joky jol jole joll jols jolt jomo jong jook jor jors josh joss jot jota jots jouk jour jow jowl jows joy joys juba jube juco jud
-judo juds judy jug juga jugs juju juke juku jump jun junk jupe jura jure jury jus just jut jute juts juve jynx kaal kaas kab kabs kack kade kadi kae
-kaed kaes kaf kafs kago kagu kai kaid kaie kaif kaik kail kaim kain kais kak kaka kaki kaks kale kali kam kama kame kami kana kane kang kans kant kaon
-kapa kaph kara kark karn karo kart kas kat kata kati kats kava kaw kawa kaws kay kayo kays kazi kbar kea keas keb kebs keck ked keds keef keek keel
-keen keep keet kef kefs keg kegs keir keks kell kelp kelt kemb kemp ken keno kens kent kep kepi keps kept kerb kerf kern kero kesh kest ket keta kete
-keto kets kewl kex key keys khaf khan khat khet khi khis khor khud kibe kick kid kids kief kier kiev kif kiff kifs kild kiln kilo kilp kilt kin kina
-kind kine king kink kino kins kip kipe kipp kips kir kirk kirn kirs kis kish kiss kist kit kite kith kits kiva kiwi klap klik knag knap knar knee knew
-knit knop knot know knub knur knut koa koan koap koas kob kobo kobs koel koff koha kohl koi kois koji koka kola kolo kon kond konk kons kook kop koph
-kops kor kora kore koro kors koru kos koss koto kow kows krab kris ksar kudo kudu kue kueh kues kufi kuia kuku kula kuna kune kuri kuru kuta kuti kutu
-kuzu kvas kyak kyar kyat kybo kye kyes kyle kynd kyne kype kyte kyu kyus lab labs lac lace lack lacs lacy lad lade lads lady laer lag lags lah lahs
-laic laid laik lain lair lake lakh laky lall lam lama lamb lame lamp lams lana land lane lang lank lant lanx lap laps lar lard lare lari lark larn
-lars las lase lash lass last lat late lath lati lats latu laud lauf lav lava lave lavs law lawk lawn laws lax lay lays laze lazo lazy lea lead leaf
-leak leal leam lean leap lear leas leat lech led lee leed leek leep leer lees leet left leg legs lehr lei leir leis lek leke leks leku leme lend leng
-leno lens lent lep leps lept lere lerp less lest let lets leu leud lev leva leve levo levy lew lewd lex ley leys liar lias lib libs lice lich lick lid
-lido lids lie lied lief lien lier lies lieu life lift lig ligs like lill lilo lilt lily lima limb lime limn limo limp limy lin lind line ling link
-linn lino lins lint liny lion lip lipa lipe lipo lips lira lire liri lirk lis lisk lisp list lit lite lith lits litu live load loaf loam loan lob lobe
-lobi lobo lobs loca loch loci lock loco lod lode lods loft log loge logo logs logy loid loin loir loke loll loma lome lone long loo loof look loom
-loon loop loor loos loot lop lope lops lor lord lore lorn lory los lose losh loss lost lot lota lote loth loti loto lots lou loud loun loup lour lous
-lout love low lowe lown lowp lows lowt lox loy loys luau lube luce luck lud lude ludo luds lues luff lug luge lugs luit luke lull lulu lum luma lump
-lums luna lune lung lunk lunt luny lur lure lurk lurs lush lusk lust lute lutz luv luvs lux luxe luz lwei lyam lych lye lyes lym lyme lyms lyne lynx
-lyra lyre lyse lyte maa maar maas mabe mac mace mach mack macs mad made mads mae maes mag mage magg magi mags maha maid maik mail maim main mair mak
-make maki mako maks mal mala male mali mall malm mals malt mam mama mams man mana mand mane mang mani mano mans many map maps mar mara marc mard mare
-marg mark marl marm mars mart mary mas masa mase mash mask mass mast masu mat mate math mats matt maty maud maul maun maut maw mawk mawn mawr maws max
-maxi may maya mayo mays maze mazy mead meal mean meat meck med meds mee meed meek meer mees meet meff meg mega megs meh mein mel mela meld mell mels
-melt mem meme memo mems men mend mene meng meno ment menu meou meow merc mere meri merk merl mes mesa mese mesh mess met meta mete meth mets meu meus
-meve mew mewl mews meze mezz mho mhos mib mibs mic mica mice mich mick mico mics mid midi mids mien miff mig migg migs miha mihi mike mil mild mile
-milk mill milo mils milt mim mime mina mind mine ming mini mink mino mint minx miny mips mir mire miri mirk miro mirs mirv miry mis mise miso miss
-mist mite mitt mity mix mixt mixy miz mizz mna mnas moa moai moan moas moat mob mobe mobs moby moc moch mock mocs mod mode modi mods moe moer moes
-mofo mog mogs mohr moi moil moit mojo moke moki moko mol mola mold mole moll mols molt moly mom mome momi moms mon mona monk mono mons mony moo mood
-mooi mook mool moon moop moor moos moot mop mope mops mopy mor mora more morn mors mort mos mose mosh mosk moss most mot mote moth moti mots mott motu
-mou moue moup mous move mow mowa mown mows moxa moy moya moyl moys moz moze mozo mozz much muck mud muds muff mug mugg mugs muid muil muir mule mull
-mum mumm mump mums mumu mun mung muni muns munt muon mura mure murk murl murr mus muse mush musk muso muss must mut mute muti muts mutt mux muzz mwah
-myal myc mycs myna myth myxo mzee naam naan nab nabe nabk nabs nach nada nads nae naff nag naga nags nah naif naik nail nain nala nam name nams namu
-nan nana nane nang nans naoi naos nap napa nape naps narc nard nare nark nary nas nat nats nave navy naw nay nays naze neal neap near neat neb nebs
-neck ned neds nee need neem neep nef nefs neg negs neif nek neks nema nemn nene neon nep neps nerd nerk nesh ness nest net nete nets nett neuk neum
-neve nevi new news newt next ngai nib nibs nice nick nid nide nidi nids nie nied nief nies nife niff nigh nil nill nils nim nimb nims nine nip nipa
-nips nirl nis nish nisi nit nite nits nix nixe nixy noah nob nobs nock nod node nodi nods noel noes nog nogg nogs noh noil noir nole noll nolo nom
-noma nome noms non nona none nong noni noo noob nook noon noop nope nor nori nork norm nos nose nosh nosy not nota note nott noul noun noup nous nout
-nova now nowl nown nows nowt nowy nox noy noys nth nub nubs nuff nuke null numb nun nuns nur nurd nurl nurr nurs nus nut nuts nyas nye nyed nyes nys
-oaf oafs oak oaks oaky oar oars oary oast oat oath oats oaty oba obas obe obes obey obi obia obis obit obo oboe obol obos obs oca ocas occy och oche
-octa oda odah odal odas odd odds ode odea odes odic odor ods odso odyl oes ofay off offs offy oft ogam ogee ogle ogre ohed ohia ohm ohms oho ohs oik
-oiks oil oils oily oink oint ois oka okas okay oke okeh okes okra okta old olde olds oldy ole olea oleo oles olid olio olla olm olms olpe ombu omen
-omer omit omov oms once one oner ones onie only ono onos ons onst onto onus ony onyx oof oofs oofy ooh oohs oom ooms oon oons oont oop oops oor oos
-oose oosy oot oots ooze oozy opah opal ope oped open opes oppo ops opt opts opus ora orad oral orb orbs orby orc orca orcs ord ordo ords ore ores orf
-orfe orfs orle orra ors ort orts oryx orzo osar ose oses ossa otic otto ouch oud ouds ouk ouks ould oulk ouma oup oupa ouph oups our ourn ours ous
-oust out outs ouzo ova oval ovel oven over ovum owe owed ower owes owl owls owly own owns owre owse owt owts oxen oxer oxes oxid oxim oxo oxy oye oyer
-oyes oyez oys paal paan pac paca pace pack paco pacs pact pacy pad padi pads page pah pahs paid paik pail pain pair pais pal pale pall palm palp pals
-paly pam pams pan pand pane pang pans pant pap papa pape paps par para pard pare park parp parr pars part pas pase pash pass past pat pate path pats
-patu paty paua paul pav pave pavs paw pawa pawk pawl pawn paws pax pay pays pea peag peak peal pean pear peas peat peba pec pech peck pecs ped peds
-peek peel peen peep peer peg pegh pegs peh pehs pein peke pel pela pele pelf pell pels pelt pen pend pene peni penk pens pent peon pep pepo peps per
-pere peri perk perm pern perp pert pes peso pest pet pets pew pews pfft pfui phat phew phi phis phiz pho phoh phon phos phot pht phut pia pial pian
-pias pic pica pice pick pics pie pied pier pies piet pig pigs pika pike piki pila pile pili pill pily pima pin pina pine ping pink pins pint piny pion
-pioy pip pipa pipe pipi pips pipy pir pirl pirn pirs pis pise pish piso pit pita pith pits pity piu pium pix pixy pize plan plap plat play plea pleb
-pled plew plex plie plim plod plop plot plow ploy plu plue plug plum plus ply poa poas pock poco pod pods poem poep poet pogo pogy poh poi pois poke
-poky pol pole polk poll polo pols polt poly pom pome pomo pomp poms pond pone pong ponk pons pont pony poo pood pooh pook pool poor poos poot pop pope
-pops pore pork port pory pos pose posh poss post posy pot pote pots pott pouf pouk pour pout pow pown pows pox poxy poz pozz prad pram prao prau pray
-pre pree prem prep prex prey prez prig prim pro proa prob prod prof prog prom proo prop pros prow pruh pry prys psi psis psst pst ptui pub pubs puce
-puck pud puds pudu puer puff pug pugh pugs puh puha puir puja puka puke puku puky pul pula pule puli pulk pull pulp puls pulu puly puma pump pumy pun
-puna pung punk puns punt puny pup pupa pups pupu pur pure puri purl purr purs pus push put puts putt putz puy puys pya pyas pyat pye pyes pyet pyic
-pyin pyne pyot pyre pyro pyx qadi qaid qat qats qin qins qis qoph qua quad quag quai quat quay quep quey quid quim quin quip quit quiz quod quop rabi
-raca race rach rack racy rad rade rads raff raft rag raga rage ragg ragi rags ragu rah rahs rai raia raid raik rail rain rais rait raj raja rake raki
-raku rale ram rami ramp rams ran rana rand rang rani rank rant rap raps rare rark ras rase rash rasp rast rat rata rate rath rato rats ratu raun rav
-rave ravs raw rawn raws rax ray raya rays raze razz read reak real ream rean reap rear reb rebs rec reck recs red redd rede redo reds ree reed reef
-reek reel reen rees ref refs reft reg rego regs reh rehs rei reif reik rein reis reke rely rem rems ren rend renk rens rent reny reo reos rep repo
-repp reps res resh rest ret rete rets rev revs rew rews rex rez rhea rho rhos rhus rhy ria riad rial rias rib riba ribs rice rich rick ricy rid ride
-rids riel riem rif rife riff rifs rift rig rigg rigs rile rill rim rima rime rims rimu rimy rin rind rine ring rink rins riot rip ripe ripp rips ript
-rise risk risp rit rite rits ritt ritz riva rive rivo riz riza road roam roan roar rob robe robs roc roch rock rocs rod rode rods roe roed roes roil
-roin roji rok roke roks roky role rolf roll rom roma romp roms rone rong ront ronz roo rood roof rook room roon roop roos root rope ropy rore rort
-rory rose rost rosy rot rota rote roti rotl roto rots roue roul roum roup rout roux rove row rows rowt rub rube rubs ruby ruc ruck rucs rud rudd rude
-ruds rue rued ruer rues ruff rug ruga rugs ruin rukh rule ruly rum rume rump rums run rund rune rung runs runt rurp ruru rusa ruse rush rusk rust rut
-ruth ruts rya ryal ryas rye ryes ryfe ryke rynd ryot rype saag sab sabe sabs sac sack sacs sad sade sadi sado sads sae safe saft sag saga sage sago
-sags sagy sai saic said sail saim sain sair sais sake saki sal sale sall salp sals salt sam sama same samp sams san sand sane sang sank sans sant sap
-saps sar sard sari sark sars sash sass sat sate sati sau saul saut sav save savs saw sawn saws sax saxe say says saz scab scad scag scam scan scar
-scat scaw scog scop scot scow scry scud scug scul scum scup scur scut scye sea seal seam sean sear seas seat sec sech seco secs sect sed see seed seek
-seel seem seen seep seer sees seg sego segs sei seif seik seil seir seis sekt sel seld sele self sell sels seme semi sen sena send sene sens sent seps
-sept ser sera sere serf serk serr sers sese sesh sess set seta sets sett sew sewn sews sext sey seys sez sha shad shag shah sham shan shaw shay she
-shea shed shes shet shew shh shim shin ship shir shiv shmo shod shoe shog shoo shop shot show shri shul shun shut shwa shy sial sib sibb sibs sic sice
-sich sick sics sida side sidh sien sies sif sift sigh sign sijo sik sika sike sild sile silk sill silo silt sim sima simi simp sims sin sind sine sing
-sinh sink sins sip sipe sips sir sire siri sirs sis siss sist sit site sith sits sitz six size sizy sjoe ska skag skas skat skaw skee skeg sken skeo
-skep sker sket skew ski skid skim skin skio skip skis skit skol skry skua skug sky skyf skyr slab slae slam slap slat slaw slay sleb sled slee slew
-sley slid slim slip slit slob sloe slog slop slot slow slub slue slug slum slur sly sma smee smew smir smit smog smug smur snab snag snap snar snaw
-sneb sned snee snib snig snip snit snob snod snog snot snow snub snug sny snye soak soap soar sob soba sobs soc soca sock socs soda sofa soft sog sogs
-soh soho sohs soil soja soke sol sola sold sole soli solo sols som soma some soms somy son sone song sons sook sool soom soon soop soot sop soph sops
-sora sorb sord sore sori sorn sort sos soss sot soth sots sou souk soul soum soup sour sous sout sov sovs sow sowf sowl sowm sown sowp sows sox soy
-soya soys soz spa spae spag spam span spar spas spat spaw spay spec sped spek spet spew spie spif spim spin spit spiv spod spot spry spud spue spug
-spun spur spy sri sris stab stag stap star stat staw stay sted stem sten step stet stew stey stie stim stir stoa stob stop stot stow stub stud stum
-stun sty stye sub suba subs such sud sudd suds sue sued suer sues suet sug sugh sugo sugs sui suid suit suk sukh suks sulk sulu sum sumo sump sums
-sumy sun sung suni sunk sunn suns sup supe sups suq suqs sur sura surd sure surf sus suss susu swab swad swag swam swan swap swat sway swee swey swig
-swim swiz swob swop swot swum swy sybo syce sye syed syen syes syke syli syn sync synd syne sype syph taal tab tabi tabs tabu tace tach tack taco tact
-tad tads tae taed tael taes tag tags taha tahr tai taig tail tain tais tait taj tak taka take taki taks taky tala talc tale tali talk tall tam tame
-tamp tams tan tana tane tang tanh tank tans tao taos tap tapa tape taps tapu tar tara tare tarn taro tarp tars tart tas tash task tass tat tate tath
-tats tatt tatu tau taus taut tav tava tavs taw tawa taws tawt tax taxa taxi tay tays tea tead teak teal team tear teas teat tec tech tecs ted teds
-tedy tee teed teek teel teem teen teer tees tef teff tefs teg tegg tegs tegu tehr teil tein tel tela teld tele tell tels telt teme temp tems ten tend
-tene tens tent tepa terf term tern tes test tet tete teth tets tew tews tex text thae than thar that thaw the thee them then thew they thig thin thio
-thir this tho thon thou thro thru thud thug thus thy tian tiar tic tice tich tick tics tid tide tids tidy tie tied tier ties tiff tift tig tige tigs
-tik tika tike tiki tiks til tile till tils tilt time tin tina tind tine ting tink tins tint tiny tip tipi tips tipt tire tirl tiro tirr tis tite titi
-tivy tix tizz toad toby toc tock toco tocs tod tods tody toe toea toed toes toey toff toft tofu tog toga toge togs toho toil toit toke toko tola told
-tole toll tolt tolu tom tomb tome tomo toms ton tone tong tonk tons tony too took tool toom toon toot top tope toph topi topo tops tor tora torc tore
-tori torn toro torr tors tort tory tose tosh tost tot tote tots touk toun tour tout tow town tows towt towy toy toyo toys toze trad tram trap trat
-tray tree tref trek tres tret trew trey trez trie trig trim trin trio trip trod trog tron trop trot trow troy true trug try trye tryp tsar tsk tsks
-tuan tub tuba tube tubs tuck tufa tuff tuft tug tugs tui tuis tule tum tump tums tun tuna tund tune tung tuns tuny tup tups turf turk turm turn tush
-tusk tut tuts tutu tux tuzz twa twae twal twas tway twee twig twin twit two twos twp tyde tye tyed tyee tyer tyes tyg tygs tyin tyke tymp tynd tyne
-type typo typp typy tyre tyro tyte tzar udal udo udon udos uds uey ueys ufo ufos ugh ughs ugly ugs uke ukes ulan ule ules ulex ulna ulu ulus ulva umbo
-umm umma ump umph umps umpy umra ums umu umus unai unau unbe unce unci unco unde undo undy uni unis unit uns unto upas upby updo upgo upo upon ups
-upsy upta urao urb urbs urd urde urds urdy ure urea ures urge uric urn urns urp urps ursa urus urva use used user uses uta utas ute utes utis uts utu
-utus uva uvae uvas uvea vac vacs vade vae vaes vag vagi vags vail vain vair vale vali vamp van vane vang vans vant var vara vare vars vary vas vasa
-vase vast vat vats vatu vau vaus vaut vav vavs vaw vaws veal vee veep veer vees veg vega vego vehm veil vein vela veld vele vell vena vend vent vera
-verb verd vers vert very vest vet veto vets vex vext via viae vial vias vibe vibs vice vid vide vids vie vied vier vies view vig viga vigs vild vile
-vill vim vims vin vina vine vino vins vint viny viol vire virl vis visa vise vita vite viva vive vivo vizy vlei vlog vly voar voe voes void voip vol
-vola vole volk vols volt vor vors vote vow vows vox vril vrot vrou vrow vug vugg vugh vugs vuln vum vums waac wab wabs wack wad wadd wade wadi wads
-wadt wady wae waes waff waft wag wage wags wai waid waif wail wain wair wais wait waka wake wakf wald wale wali walk wall waly wame wan wand wane wang
-wans want wany wap waps waqf war warb ward ware wark warm warn warp wars wart wary was wase wash wasp wast wat wate wats watt wauk waul waur wave wavy
-waw wawa wawe wawl waws wax waxy way ways weak weal wean wear web webs wed weds wee weed week weel weem ween weep weer wees weet weft weid weil weir
-weka weld welk well wels welt wem wemb wems wen wena wend wens went wept were wero wert west wet weta wets wex wexe wey weys wha whae wham whap what
-whee when whet whew whey whid whig whim whin whio whip whir whit whiz who whoa whom whop whot whow whup why whys wice wich wick wide wiel wife wig
-wigs wiki wild wile wili will wilt wily wimp win wind wine wing wink winn wino wins winy wipe wire wiry wis wise wish wisp wiss wist wit wite with
-wits wive wiz woad wock woe woes wof wofs wok woke woks wold wolf womb won wonk wons wont woo wood woof wool woon woos woot word wore work worm worn
-wort wos wost wot wots wove wow wowf wows wox wrap wren writ wry wud wuds wudu wull wus wuss wych wye wyes wyle wyn wynd wynn wyns wyte xis xray xyst
-yaar yaba yack yad yads yae yaff yag yagi yags yah yahs yak yaks yald yale yam yams yang yank yap yapp yaps yar yard yare yark yarn yarr yate yaud
-yaup yaw yawl yawn yawp yaws yawy yay yays ybet yea yead yeah yean year yeas yebo yech yede yeed yegg yeh yeld yelk yell yelm yelp yelt yen yens yep
-yeps yerd yerk yes yesk yest yet yeti yett yeuk yeve yew yews yex ygo ygoe yike yill yin yins yip yipe yips yird yirk yirr yite ylem ylke ympe ympt
-yob yobs yock yod yode yodh yods yoga yogh yogi yok yoke yoks yold yolk yom yomp yon yond yoni yont yoof yoop yore york yorp you youk your yous yow
-yowe yowl yows yoyo yuan yuca yuch yuck yuft yug yuga yugs yuk yuke yuko yuks yuky yule yum yump yunx yup yups yurt yus yutz yuzu ywis zack zag zags
-zany zap zaps zarf zari zas zati zax zea zeal zeas zebu zed zeds zee zees zein zek zeks zel zels zep zeps zerk zero zest zeta zex zeze zho zhos ziff
-zig zigs zila zill zimb zin zinc zine zing zins zip zips zit zite ziti zits ziz zizz zoa zobo zobu zoea zoic zol zols zona zone zonk zoo zoom zoon
-zoos zoot zori zos zouk zulu zupa zurf zuz zyga zyme zzz
-zzzs`.split(/\s+/));
+/* Words that score: four letters only. */
+const WORDS=new Set(`aahs aals abac abas abba abbe abbs abed abet abid able ably abri abut abye abys acai acca aced acer aces ache achy acid acme acne acre acta acts acyl
+adaw adds addy adit ados adry adze aeon aero aery aesc afar affy afro agar agas aged agee agen ager ages agha agin agio aglu agly agma agog agon ague
+ahed ahem ahis ahoy aias aida aide aids aiga ails aims aine ains airn airs airt airy aits aitu ajar ajee akas aked akee akes akin alae alan alap alar
+alas alay alba albe albs alco alec alee alef ales alew alfa alfs alga alif alit alko alky alls ally alma alme alms alod aloe aloo alow alps also alto
+alts alum alus amah amas ambo amen ames amia amid amie amin amir amis amla ammo amok amps amus amyl anan anas ance ands anes anew anga anil anis ankh
+anna anno anns anoa anon anow ansa anta ante anti ants apay aped aper apes apex apod apos apps apse apso apts aqua arak arar arba arbs arch arco arcs
+ards area ared areg ares aret arew arfs argh aria arid aril aris arks arle arms army arna arow arpa arsy arti arts arty arum arvo aryl asar asci asea
+ashy asks asps atap ates atma atoc atok atom atop atua auas aufs auks aula auld aune aunt aura auto aval avas avel aver aves avid avos avow away awdl
+awed awee awes awfy awks awls awns awny awol awry axal axed axel axes axil axis axle axon ayah ayes ayin ayre ayus azan azon azym baal baas baba babe
+babu baby bach back bacs bade bads bael baff baft bagh bags baht bahu bail bait baju bake bald bale balk ball balm bals balu bams banc band bane bang
+bani bank bans bant baps bapu barb bard bare barf bark barm barn barp bars base bash bask bass bast bate bath bats batt baud bauk baur bawd bawl bawn
+bawr baye bays bayt bead beak beam bean bear beat beau beck bede beds bedu beef been beep beer bees beet bego begs bein bell bels belt bema bend bene
+beni benj bens bent bere berg berk berm best beta bete beth bets bevy beys bhai bhat bhel bhut bias bibb bibs bice bide bidi bids bien bier biff biga
+bigg bigs bike bile bilk bill bima bind bine bing bink bins bint biog bios bird birk birl biro birr bise bish bisk bist bite bito bits bitt bize blab
+blad blae blag blah blam blat blaw blay bleb bled blee blet blew bley blin blip blit blob bloc blog blot blow blub blue blur boab boak boar boas boat
+boba bobs bock bode bods body boep boet boff bogs bogy boho bohs boil bois boke boko boks bola bold bole boll bolo bolt boma bomb bona bond bone bong
+bonk bony booh book bool boom boon boor boos boot bops bora bord bore bork borm born bors bort bosh bosk boss bota bote both bots bott bouk boun bout
+bowl bowr bows boxy boyf boyg boyo boys bozo brad brae brag brak bran bras brat braw bray bred bree brei bren brer brew brey brie brig brik brim brin
+brio bris brit brod brog broo bros brow brrr brus brut brux buat buba bubo bubs bubu buck buda budi budo buds buff bufo bugs buhl buhr buik buke bulb
+bulk bull bumf bump bums buna bund bung bunk bunn buns bunt buoy bura burb burd burg burk burl burn burp burr burs bury bush busk buss bust busy bute
+buts buys buzz byde byes byke byre byrl byte caas caba cabs caca cack cade cadi cads cafe caff cage cags cagy caid cain cake caky calf calk call calm
+calo calp calx cama came camo camp cams cane cang cann cans cant cany capa cape caph capi capo caps carb card care cark carl carn carp carr cars cart
+casa case cash cask cast cate cats cauf cauk caul caum caup cava cave cavy cawk caws cays ceas ceca cede cedi cees ceil cell cels celt cens cent cepe
+ceps cere cero cert cess cete chad chai chal cham chao chap char chas chat chav chaw chay chef cher chew chez chia chib chic chid chik chin chip chis
+chit chiv chiz choc chog chon chop chou chow chub chug chum chur chut ciao cide cids ciel cigs cill cine cion cire cirl cist cite cito cits city cive
+clad clag clam clan clap clat claw clay clef cleg clem clew clip clit clod clog clon clop clot clou clow cloy club clue coal coat coax cobb cobs coca
+coch coco coda code cods coed coff coft cogs coho coif coil coin coir coit coke coky cola cold cole coll cols colt coly coma comb come comm comp coms
+cond cone conf coni conk conn cons cony coof cook cool coom coop coos coot cope cops copy cord core corf cork corm corn cors cory cose cosh coss cost
+cosy cote coth cots cott coup cour cove cowk cowl cowp cows cowy coxa coxy coys coze cozy crab crag cram cran craw cray cred cree crem crew cria crib
+crim cris crit croc crog crop crow crud crue crus crux cube cubs cuds cued cues cuff cuif cuit cuke cull culm cult cums cups curb curd cure curf curl
+curn curr curs curt cush cusk cusp cuss cute cuts cwms cyan cyma cyme cyst cyte czar daal dabs dace dack dada dado dads daes daff daft dags dahl dahs
+dais daks dale dali dals dalt dame damp dams dang dank dans dant daps darb dare darg dari dark darn dart dash data date dato daub daud daur daut davy
+dawd dawk dawn daws dawt days daze deaf deal dean dear deaw debe debs debt deck deco deed deek deem deen deep deer dees deet deev defi defo deft defy
+degs degu deid deif deil deke dele delf deli dell delo dels delt deme demo demy dene deni dens dent deny dere derm dern dero derv desi desk deus deva
+devs dews dewy dexy deys dhak dhal dhol dhow dial dibs dice dich dict dido didy dieb diel diet diff difs digs dika dill dime dimp dims dine ding dink
+dino dins dint diol dips dipt dire dirk dirl dirt disa disc dish disk diss dita dite dits ditt ditz diva dive divi divo divs dixi dixy diya djin doab
+doat dobs doby dock doco docs dodo dods doek doen doer does doff doge dogs dogy dohs doit dojo dole doll dols dolt dome doms domy dona done dong dons
+doob dook dool doom doon door doos dopa dope dops dopy dorb dore dork dorm dorp dorr dors dort dory dose dosh doss dost dote doth dots doty douc douk
+doum doun doup dour dout doux dove dowd dowf dowl down dowp dows dowt doxy doys doze dozy drab drac drad drag dram drap drat draw dray dree dreg drek
+drew drey drib drip drop drow drub drug drum drys dsos duad dual duan duar dubs duce duci duck duct dude duds dued duel dues duet duff dugs duit duka
+duke dule dull duly duma dumb dump dune dung dunk duns dunt duos dupe dups dura dure durn duro durr dush dusk dust duty dwam dyad dyed dyer dyes dyne
+dzho dzos each eale eans eard earl earn ears ease east easy eath eats eaus eaux eave ebbs ebon ecad ecce ecco eche echo echt ecod ecos ecru ecus eddo
+eddy edge edgy edhs edit eech eels eely eery eevn effs efts egad egal eger eggs eggy egis egma egos ehed eide eiks eild eina eine eish eked ekes ekka
+elan elds elfs elhi elks ells elms elmy else elts emes emeu emfs emic emir emit emma emmy emos empt emus emyd emys ends enes enew engs enol enow enuf
+envy eoan eons eorl epee epha epic epos eras ered eres erev ergo ergs erhu eric erks erne erns eros errs erst eruv eses esky esne espy esse ests etas
+etat etch eten ethe eths etic etna etui euge eugh euks euoi euro even ever eves evet evil evoe evos ewer ewes ewks ewts exam exec exed exes exit exon
+expo exul eyas eyed eyen eyer eyes eyne eyot eyra eyre eyry faan faas fabs face fact fade fado fads fady faff fahs faik fail fain fair faix fake fall
+falx fame fand fane fang fank fano fans fard fare farl farm faro fars fash fast fate fats faun faur faut faux fava fave fawn faws fays faze feal fear
+feat feds feeb feed feel feen feer fees feet fegs fehm fehs feis fell felt feme fems fend feni fens fent feod fere ferm fern fess fest feta fete fets
+fett feud feus fews feys fiar fiat fibs fice fico fido fids fief fier fife figo figs fike fiky fila file fill film filo fils find fine fini fink fino
+fins fiqh fire firk firm firn firs fisc fish fisk fist fits fitt five fixt fizz flab flag flak flam flan flap flat flaw flax flay flea fled flee fleg
+flew flex fley flic flim flip flir flit flix flob floc floe flog flop flor flow flox flub flue flus flux foal foam fobs foci foen foes fogs fogy fohn
+foid foil foin fold folk fond fone fons font food fool foot fops fora forb ford fore fork form fort foss foud foul four fous fowl foxy foys fozy frab
+frae frag frap fras frat frau fray free fret frib frig fris frit friz froe frog from fros frow frug fubs fuci fuds fuel fuff fugs fugu fuji full fume
+fums fumy fund fung funk funs furl furr furs fury fusc fuse fuss fust futz fuze fuzz fyce fyke fyle fyrd gabs gaby gade gadi gads gaed gaen gaes gaff
+gaga gage gags gaid gain gair gait gajo gaks gala gale gall gals gama gamb game gamp gams gamy gane gang gans gant gaol gape gapo gaps gapy garb gare
+gari gars gart gasp gast gate gath gats gaud gaum gaun gaup gaur gaus gave gawd gawk gawp gaws gays gaze gazy geal gean gear geat geck geds geed geek
+geep gees geez geit geld gels gelt gems gena gene gens gent genu geos gere germ gers gert gest geta gets geum ghat ghee ghis gibe gibs gids gied gien
+gies gift giga gigs gila gild gill gilt gimp ging gink ginn gins gios gips gird girl girn giro girr girt gism gist gite gits give gizz gjus glad glam
+gled glee gleg glei glen gley glia glib glid glim glit glob glom glop glow glue glug glum glut gnar gnat gnaw gnow gnus goad goaf goal goas goat gobi
+gobo gobs goby gods goel goer goes goey goff gogo goji gold gole golf golp gone gong gonk gons good goof goog gool goon goop goor goos gora gore gori
+gorm gorp gory gosh goss goth gouk gout govs gowd gowf gowk gowl gown grab grad gram gran grat grav gray gree gren grew grex grey grid grig grim grin
+grip gris grit grog grok grot grow grrl grub grue grum guan guar gubs guck gude gues guff guga guid gula gule gulf gull gulp guls guly gump gums gung
+gunk gups gurl gurn gurs guru gush gust guts guvs guys gyal gybe gymp gyms gyny gyre gyri gyro gyte gyve haaf haar habu hack hade hadj hads haed haem
+haen haes haet haff haft hagg hags haha hahs haik hail hain hair haji hajj haka hake haku hale half hall halm halo halt hame hams hand hang hank hant
+haos haps hapu hard hare hark harl harm harn haro harp hart hash hask hasp hass hast hate hath hats haud hauf haul haut have hawk hawm haws hays haze
+hazy head heal heap hear heat hebe hech heck heed heel heft hehs heid heil heir held hele helm helo help heme hemp hems hend hens hent heps hept herb
+herd here herl herm hern hero hers hery hesp hest hete heth hets hewn hews heys hick hide hied hies high hike hila hild hili hill hilt hims hind hing
+hins hint hioi hips hipt hire hish hisn hiss hist hits hive hiya hizz hoar hoas hoax hobo hobs hock hods hoed hoer hogg hogh hogs hoha hohs hoik hoka
+hoke hoki hold hole holk holm holp hols holt holy homa home homs homy hond hone hong honk hons hood hoof hook hoon hoop hoor hoot hope hops hora hore
+hori horn hors hose hoss host hote hots houf hour hout hove howe howf howk howl hows hoya hoys hubs huck hued huer hues huff huge hugs hugy huhu huia
+huic huis hula hule hulk hull huma humf hump hums hung hunh hunk huns hunt hups hurl hurt hush husk huso huss huts hwan hwyl hyed hyen hyes hyke hyla
+hyle hymn hype hypo hyps hyte iamb ibex ibis iced icer ices ichs icky icon idea idee idem ides idle idly idol idyl iffy igad iggs iglu ikan ikat ikon
+ilea ilex ilia ilka ilks ills illy imam imid immy impi imps inby inch info ingo ings inia inks inky inly inns inro inti into ions iota ired ires irid
+iris irks iron isba isit isle isms isna isos itas itch item iure iwis ixia izar jaap jabs jack jade jafa jaga jagg jags jail jake jaks jamb jams jane
+jann jape jark jarl jarp jars jasp jass jasy jato jauk jaup java jaws jaxy jays jazy jazz jean jeat jedi jeed jeel jeep jeer jees jeez jefe jeff jehu
+jell jeon jerk jess jest jete jets jeux jiao jibb jibe jibs jiff jigs jill jilt jimp jink jinn jins jinx jird jive jivy jizz jobe jobs jock joco joes
+joey jogs john join joke joky jole joll jols jolt jomo jong jook jors josh joss jota jots jouk jour jowl jows joys juba jube juco judo juds judy juga
+jugs juju juke juku jump junk jupe jura jure jury just jute juts juve jynx kaal kaas kabs kack kade kadi kaed kaes kafs kago kagu kaid kaie kaif kaik
+kail kaim kain kais kaka kaki kaks kale kali kama kame kami kana kane kang kans kant kaon kapa kaph kara kark karn karo kart kata kati kats kava kawa
+kaws kayo kays kazi kbar keas kebs keck keds keef keek keel keen keep keet kefs kegs keir keks kell kelp kelt kemb kemp keno kens kent kepi keps kept
+kerb kerf kern kero kesh kest keta kete keto kets kewl keys khaf khan khat khet khis khor khud kibe kick kids kief kier kiev kiff kifs kild kiln kilo
+kilp kilt kina kind kine king kink kino kins kipe kipp kips kirk kirn kirs kish kiss kist kite kith kits kiva kiwi klap klik knag knap knar knee knew
+knit knop knot know knub knur knut koan koap koas kobo kobs koel koff koha kohl kois koji koka kola kolo kond konk kons kook koph kops kora kore koro
+kors koru koss koto kows krab kris ksar kudo kudu kueh kues kufi kuia kuku kula kuna kune kuri kuru kuta kuti kutu kuzu kvas kyak kyar kyat kybo kyes
+kyle kynd kyne kype kyte kyus labs lace lack lacs lacy lade lads lady laer lags lahs laic laid laik lain lair lake lakh laky lall lama lamb lame lamp
+lams lana land lane lang lank lant lanx laps lard lare lari lark larn lars lase lash lass last late lath lati lats latu laud lauf lava lave lavs lawk
+lawn laws lays laze lazo lazy lead leaf leak leal leam lean leap lear leas leat lech leed leek leep leer lees leet left legs lehr leir leis leke leks
+leku leme lend leng leno lens lent leps lept lere lerp less lest lets leud leva leve levo levy lewd leys liar lias libs lice lich lick lido lids lied
+lief lien lier lies lieu life lift ligs like lill lilo lilt lily lima limb lime limn limo limp limy lind line ling link linn lino lins lint liny lion
+lipa lipe lipo lips lira lire liri lirk lisk lisp list lite lith lits litu live load loaf loam loan lobe lobi lobo lobs loca loch loci lock loco lode
+lods loft loge logo logs logy loid loin loir loke loll loma lome lone long loof look loom loon loop loor loos loot lope lops lord lore lorn lory lose
+losh loss lost lota lote loth loti loto lots loud loun loup lour lous lout love lowe lown lowp lows lowt loys luau lube luce luck lude ludo luds lues
+luff luge lugs luit luke lull lulu luma lump lums luna lune lung lunk lunt luny lure lurk lurs lush lusk lust lute lutz luvs luxe lwei lyam lych lyes
+lyme lyms lyne lynx lyra lyre lyse lyte maar maas mabe mace mach mack macs made mads maes mage magg magi mags maha maid maik mail maim main mair make
+maki mako maks mala male mali mall malm mals malt mama mams mana mand mane mang mani mano mans many maps mara marc mard mare marg mark marl marm mars
+mart mary masa mase mash mask mass mast masu mate math mats matt maty maud maul maun maut mawk mawn mawr maws maxi maya mayo mays maze mazy mead meal
+mean meat meck meds meed meek meer mees meet meff mega megs mein mela meld mell mels melt meme memo mems mend mene meng meno ment menu meou meow merc
+mere meri merk merl mesa mese mesh mess meta mete meth mets meus meve mewl mews meze mezz mhos mibs mica mice mich mick mico mics midi mids mien miff
+migg migs miha mihi mike mild mile milk mill milo mils milt mime mina mind mine ming mini mink mino mint minx miny mips mire miri mirk miro mirs mirv
+miry mise miso miss mist mite mitt mity mixt mixy mizz mnas moai moan moas moat mobe mobs moby moch mock mocs mode modi mods moer moes mofo mogs mohr
+moil moit mojo moke moki moko mola mold mole moll mols molt moly mome momi moms mona monk mono mons mony mood mooi mook mool moon moop moor moos moot
+mope mops mopy mora more morn mors mort mose mosh mosk moss most mote moth moti mots mott motu moue moup mous move mowa mown mows moxa moya moyl moys
+moze mozo mozz much muck muds muff mugg mugs muid muil muir mule mull mumm mump mums mumu mung muni muns munt muon mura mure murk murl murr muse mush
+musk muso muss must mute muti muts mutt muzz mwah myal mycs myna myth myxo mzee naam naan nabe nabk nabs nach nada nads naff naga nags naif naik nail
+nain nala name nams namu nana nane nang nans naoi naos napa nape naps narc nard nare nark nary nats nave navy nays naze neal neap near neat nebs neck
+neds need neem neep nefs negs neif neks nema nemn nene neon neps nerd nerk nesh ness nest nete nets nett neuk neum neve nevi news newt next ngai nibs
+nice nick nide nidi nids nied nief nies nife niff nigh nill nils nimb nims nine nipa nips nirl nish nisi nite nits nixe nixy noah nobs nock node nodi
+nods noel noes nogg nogs noil noir nole noll nolo noma nome noms nona none nong noni noob nook noon noop nope nori nork norm nose nosh nosy nota note
+nott noul noun noup nous nout nova nowl nown nows nowt nowy noys nubs nuff nuke null numb nuns nurd nurl nurr nurs nuts nyas nyed nyes oafs oaks oaky
+oars oary oast oath oats oaty obas obes obey obia obis obit oboe obol obos ocas occy oche octa odah odal odas odds odea odes odic odor odso odyl ofay
+offs offy ogam ogee ogle ogre ohed ohia ohms oiks oils oily oink oint okas okay okeh okes okra okta olde olds oldy olea oleo oles olid olio olla olms
+olpe ombu omen omer omit omov once oner ones onie only onos onst onto onus onyx oofs oofy oohs ooms oons oont oops oose oosy oots ooze oozy opah opal
+oped open opes oppo opts opus orad oral orbs orby orca orcs ordo ords ores orfe orfs orle orra orts oryx orzo osar oses ossa otic otto ouch ouds ouks
+ould oulk ouma oupa ouph oups ourn ours oust outs ouzo oval ovel oven over ovum owed ower owes owls owly owns owre owse owts oxen oxer oxes oxid oxim
+oyer oyes oyez paal paan paca pace pack paco pacs pact pacy padi pads page pahs paid paik pail pain pair pais pale pall palm palp pals paly pams pand
+pane pang pans pant papa pape paps para pard pare park parp parr pars part pase pash pass past pate path pats patu paty paua paul pave pavs pawa pawk
+pawl pawn paws pays peag peak peal pean pear peas peat peba pech peck pecs peds peek peel peen peep peer pegh pegs pehs pein peke pela pele pelf pell
+pels pelt pend pene peni penk pens pent peon pepo peps pere peri perk perm pern perp pert peso pest pets pews pfft pfui phat phew phis phiz phoh phon
+phos phot phut pial pian pias pica pice pick pics pied pier pies piet pigs pika pike piki pila pile pili pill pily pima pina pine ping pink pins pint
+piny pion pioy pipa pipe pipi pips pipy pirl pirn pirs pise pish piso pita pith pits pity pium pixy pize plan plap plat play plea pleb pled plew plex
+plie plim plod plop plot plow ploy plue plug plum plus poas pock poco pods poem poep poet pogo pogy pois poke poky pole polk poll polo pols polt poly
+pome pomo pomp poms pond pone pong ponk pons pont pony pood pooh pook pool poor poos poot pope pops pore pork port pory pose posh poss post posy pote
+pots pott pouf pouk pour pout pown pows poxy pozz prad pram prao prau pray pree prem prep prex prey prez prig prim proa prob prod prof prog prom proo
+prop pros prow pruh prys psis psst ptui pubs puce puck puds pudu puer puff pugh pugs puha puir puja puka puke puku puky pula pule puli pulk pull pulp
+puls pulu puly puma pump pumy puna pung punk puns punt puny pupa pups pupu pure puri purl purr purs push puts putt putz puys pyas pyat pyes pyet pyic
+pyin pyne pyot pyre pyro qadi qaid qats qins qoph quad quag quai quat quay quep quey quid quim quin quip quit quiz quod quop rabi raca race rach rack
+racy rade rads raff raft raga rage ragg ragi rags ragu rahs raia raid raik rail rain rais rait raja rake raki raku rale rami ramp rams rana rand rang
+rani rank rant raps rare rark rase rash rasp rast rata rate rath rato rats ratu raun rave ravs rawn raws raya rays raze razz read reak real ream rean
+reap rear rebs reck recs redd rede redo reds reed reef reek reel reen rees refs reft rego regs rehs reif reik rein reis reke rely rems rend renk rens
+rent reny reos repo repp reps resh rest rete rets revs rews rhea rhos rhus riad rial rias riba ribs rice rich rick ricy ride rids riel riem rife riff
+rifs rift rigg rigs rile rill rima rime rims rimu rimy rind rine ring rink rins riot ripe ripp rips ript rise risk risp rite rits ritt ritz riva rive
+rivo riza road roam roan roar robe robs roch rock rocs rode rods roed roes roil roin roji roke roks roky role rolf roll roma romp roms rone rong ront
+ronz rood roof rook room roon roop roos root rope ropy rore rort rory rose rost rosy rota rote roti rotl roto rots roue roul roum roup rout roux rove
+rows rowt rube rubs ruby ruck rucs rudd rude ruds rued ruer rues ruff ruga rugs ruin rukh rule ruly rume rump rums rund rune rung runs runt rurp ruru
+rusa ruse rush rusk rust ruth ruts ryal ryas ryes ryfe ryke rynd ryot rype saag sabe sabs sack sacs sade sadi sado sads safe saft saga sage sago sags
+sagy saic said sail saim sain sair sais sake saki sale sall salp sals salt sama same samp sams sand sane sang sank sans sant saps sard sari sark sars
+sash sass sate sati saul saut save savs sawn saws saxe says scab scad scag scam scan scar scat scaw scog scop scot scow scry scud scug scul scum scup
+scur scut scye seal seam sean sear seas seat sech seco secs sect seed seek seel seem seen seep seer sees sego segs seif seik seil seir seis sekt seld
+sele self sell sels seme semi sena send sene sens sent seps sept sera sere serf serk serr sers sese sesh sess seta sets sett sewn sews sext seys shad
+shag shah sham shan shaw shay shea shed shes shet shew shim shin ship shir shiv shmo shod shoe shog shoo shop shot show shri shul shun shut shwa sial
+sibb sibs sice sich sick sics sida side sidh sien sies sift sigh sign sijo sika sike sild sile silk sill silo silt sima simi simp sims sind sine sing
+sinh sink sins sipe sips sire siri sirs siss sist site sith sits sitz size sizy sjoe skag skas skat skaw skee skeg sken skeo skep sker sket skew skid
+skim skin skio skip skis skit skol skry skua skug skyf skyr slab slae slam slap slat slaw slay sleb sled slee slew sley slid slim slip slit slob sloe
+slog slop slot slow slub slue slug slum slur smee smew smir smit smog smug smur snab snag snap snar snaw sneb sned snee snib snig snip snit snob snod
+snog snot snow snub snug snye soak soap soar soba sobs soca sock socs soda sofa soft sogs soho sohs soil soja soke sola sold sole soli solo sols soma
+some soms somy sone song sons sook sool soom soon soop soot soph sops sora sorb sord sore sori sorn sort soss soth sots souk soul soum soup sour sous
+sout sovs sowf sowl sowm sown sowp sows soya soys spae spag spam span spar spas spat spaw spay spec sped spek spet spew spie spif spim spin spit spiv
+spod spot spry spud spue spug spun spur sris stab stag stap star stat staw stay sted stem sten step stet stew stey stie stim stir stoa stob stop stot
+stow stub stud stum stun stye suba subs such sudd suds sued suer sues suet sugh sugo sugs suid suit sukh suks sulk sulu sumo sump sums sumy sung suni
+sunk sunn suns supe sups suqs sura surd sure surf suss susu swab swad swag swam swan swap swat sway swee swey swig swim swiz swob swop swot swum sybo
+syce syed syen syes syke syli sync synd syne sype syph taal tabi tabs tabu tace tach tack taco tact tads taed tael taes tags taha tahr taig tail tain
+tais tait taka take taki taks taky tala talc tale tali talk tall tame tamp tams tana tane tang tanh tank tans taos tapa tape taps tapu tara tare tarn
+taro tarp tars tart tash task tass tate tath tats tatt tatu taus taut tava tavs tawa taws tawt taxa taxi tays tead teak teal team tear teas teat tech
+tecs teds tedy teed teek teel teem teen teer tees teff tefs tegg tegs tegu tehr teil tein tela teld tele tell tels telt teme temp tems tend tene tens
+tent tepa terf term tern test tete teth tets tews text thae than thar that thaw thee them then thew they thig thin thio thir this thon thou thro thru
+thud thug thus tian tiar tice tich tick tics tide tids tidy tied tier ties tiff tift tige tigs tika tike tiki tiks tile till tils tilt time tina tind
+tine ting tink tins tint tiny tipi tips tipt tire tirl tiro tirr tite titi tivy tizz toad toby tock toco tocs tods tody toea toed toes toey toff toft
+tofu toga toge togs toho toil toit toke toko tola told tole toll tolt tolu tomb tome tomo toms tone tong tonk tons tony took tool toom toon toot tope
+toph topi topo tops tora torc tore tori torn toro torr tors tort tory tose tosh tost tote tots touk toun tour tout town tows towt towy toyo toys toze
+trad tram trap trat tray tree tref trek tres tret trew trey trez trie trig trim trin trio trip trod trog tron trop trot trow troy true trug trye tryp
+tsar tsks tuan tuba tube tubs tuck tufa tuff tuft tugs tuis tule tump tums tuna tund tune tung tuns tuny tups turf turk turm turn tush tusk tuts tutu
+tuzz twae twal twas tway twee twig twin twit twos tyde tyed tyee tyer tyes tygs tyin tyke tymp tynd tyne type typo typp typy tyre tyro tyte tzar udal
+udon udos ueys ufos ughs ugly ukes ulan ules ulex ulna ulus ulva umbo umma umph umps umpy umra umus unai unau unbe unce unci unco unde undo undy unis
+unit unto upas upby updo upgo upon upsy upta urao urbs urde urds urdy urea ures urge uric urns urps ursa urus urva used user uses utas utes utis utus
+uvae uvas uvea vacs vade vaes vagi vags vail vain vair vale vali vamp vane vang vans vant vara vare vars vary vasa vase vast vats vatu vaus vaut vavs
+vaws veal veep veer vees vega vego vehm veil vein vela veld vele vell vena vend vent vera verb verd vers vert very vest veto vets vext viae vial vias
+vibe vibs vice vide vids vied vier vies view viga vigs vild vile vill vims vina vine vino vins vint viny viol vire virl visa vise vita vite viva vive
+vivo vizy vlei vlog voar voes void voip vola vole volk vols volt vors vote vows vril vrot vrou vrow vugg vugh vugs vuln vums waac wabs wack wadd wade
+wadi wads wadt wady waes waff waft wage wags waid waif wail wain wair wais wait waka wake wakf wald wale wali walk wall waly wame wand wane wang wans
+want wany waps waqf warb ward ware wark warm warn warp wars wart wary wase wash wasp wast wate wats watt wauk waul waur wave wavy wawa wawe wawl waws
+waxy ways weak weal wean wear webs weds weed week weel weem ween weep weer wees weet weft weid weil weir weka weld welk well wels welt wemb wems wena
+wend wens went wept were wero wert west weta wets wexe weys whae wham whap what whee when whet whew whey whid whig whim whin whio whip whir whit whiz
+whoa whom whop whot whow whup whys wice wich wick wide wiel wife wigs wiki wild wile wili will wilt wily wimp wind wine wing wink winn wino wins winy
+wipe wire wiry wise wish wisp wiss wist wite with wits wive woad wock woes wofs woke woks wold wolf womb wonk wons wont wood woof wool woon woos woot
+word wore work worm worn wort wost wots wove wowf wows wrap wren writ wuds wudu wull wuss wych wyes wyle wynd wynn wyns wyte xray xyst yaar yaba yack
+yads yaff yagi yags yahs yaks yald yale yams yang yank yapp yaps yard yare yark yarn yarr yate yaud yaup yawl yawn yawp yaws yawy yays ybet yead yeah
+yean year yeas yebo yech yede yeed yegg yeld yelk yell yelm yelp yelt yens yeps yerd yerk yesk yest yeti yett yeuk yeve yews ygoe yike yill yins yipe
+yips yird yirk yirr yite ylem ylke ympe ympt yobs yock yode yodh yods yoga yogh yogi yoke yoks yold yolk yomp yond yoni yont yoof yoop yore york yorp
+youk your yous yowe yowl yows yoyo yuan yuca yuch yuck yuft yuga yugs yuke yuko yuks yuky yule yump yunx yups yurt yutz yuzu ywis zack zags zany zaps
+zarf zari zati zeal zeas zebu zeds zees zein zeks zels zeps zerk zero zest zeta zeze zhos ziff zigs zila zill zimb zinc zine zing zins zips zite ziti
+zits zizz zobo zobu zoea zoic zols zona zone zonk zoom zoon zoos zoot zori zouk zulu zupa zurf zyga zyme zzzs`.split(/\s+/));
