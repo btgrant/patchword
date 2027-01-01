@@ -93,7 +93,8 @@ main{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translate
 #frame{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-self:center;width:min(100%,max(270px,calc(100vh - 236px)));width:min(100%,max(270px,calc(100dvh - 236px)));background:#fff3d1;padding:5px;border-radius:9px;box-shadow:0 9px 0 #40173c22;margin-block:auto;font-size:clamp(28px,9.4vw,42px)}
 #frame>div{position:relative;aspect-ratio:1}#frame .p{width:100%}
 #frame .e{position:absolute;inset:0;min-height:0;width:100%;padding:0;background:var(--soft);border:2px dashed #d9a648;border-radius:5px;box-shadow:none;transition:background .12s,transform .08s;color:var(--ink)}
-#frame .e:active{background:#ffe08a;transform:scale(.94)}
+#frame>div:active .e{background:#ffe08a;transform:scale(.94)}
+#frame .tap{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(hover:hover){#frame .e:hover{background:#fff8e6}#frame .e:hover::after{content:attr(data-c);font:400 .95em/1 Caprasimo,Georgia,serif;font-size:clamp(28px,9.4vw,42px);opacity:.35}}
 #frame .hit::before{border:3px solid #fff}
 /* a finished word lights up letter by letter */
@@ -200,8 +201,15 @@ const still=matchMedia('(prefers-reduced-motion:reduce)');
 /* slide an element in from where another one was */
 const from=(el,a,ms,ease='cubic-bezier(.3,1.25,.5,1)')=>{if(!el||!a||still.matches)return;const b=el.getBoundingClientRect();if(!b.width)return;
  el.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`},{transform:'none'}],{duration:ms,easing:ease})};
+/* ---------- touch feedback ----------
+   Android: one short buzz per letter, two for a word.
+   iPhone: Safari has no vibration API, but a real tap on a native switch gives a system tick, so an invisible switch
+   covers each empty square. The second tick for a word is scripted, which iOS allows only up to version 26.4. */
+const SWITCH=!navigator.vibrate&&'switch' in HTMLInputElement.prototype;let tick2=null;
+if(SWITCH){tick2=document.createElement('label');tick2.setAttribute('aria-hidden','true');tick2.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';tick2.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.append(tick2)}
+function buzz(word){try{if(navigator.vibrate)navigator.vibrate(word?[28,75,45]:22);else if(SWITCH&&word)setTimeout(()=>tick2.click(),120)}catch{}}
 const cell=i=>$('frame').children[i],spot=i=>`Row ${(i/4|0)+1}, column ${i%4+1}, `;
-function fill(i){const c=S.b[i],d=cell(i);d.innerHTML=c?patch(c):`<button class="e" data-i="${i}" aria-label="${spot(i)}empty"></button>`;if(c){d.firstChild.setAttribute('role','img');d.firstChild.setAttribute('aria-label',spot(i)+c)}}
+function fill(i){const c=S.b[i],d=cell(i);d.innerHTML=c?patch(c):`<button class="e" data-i="${i}" aria-label="${spot(i)}empty"></button>`+(SWITCH?`<input class="tap" type="checkbox" switch tabindex="-1" aria-hidden="true" data-i="${i}">`:'');if(c){d.firstChild.setAttribute('role','img');d.firstChild.setAttribute('aria-label',spot(i)+c)}}
 function hand(){const q=Q[1].slice(S.k);$('nowBox').innerHTML=q[0]?patch(q[0],'now'):'';$('nexts').innerHTML=[...q.slice(1,3)].map(c=>patch(c)).join('');
  $('left').innerHTML=q.length?`<b>${q.length}</b>left`:'';$('hand').setAttribute('aria-label',q[0]?`Holding ${q[0]}. Next: ${[...q.slice(1,3)].join(', ')}`:'');
  for(const e of document.querySelectorAll('#frame .e'))e.dataset.c=(q[0]??'').toUpperCase()}
@@ -213,7 +221,7 @@ function place(i,key){if(!S||S.k>15||S.b[i]||performance.now()-lastTap<140)retur
  S.b[i]=Q[1][S.k++];const now=read(S.b),fresh=now.map((x,j)=>x&&!old[j]?j:-1).filter(j=>j>=0);save();
  fill(i);hand();mark();from(cell(i).firstChild,was[0],240);from($('nowBox').firstChild,was[1],260);from(nx[0],was[2],260);
  if(nx[1]&&!still.matches)nx[1].animate([{opacity:0,transform:'translateX(20px)'},{}],{duration:260});
- tone(300+S.k*9,.1,.1);try{navigator.vibrate?.(fresh.length?[12,60,24]:8)}catch{}
+ tone(300+S.k*9,.1,.1);buzz(fresh.length>0);
  $('news').textContent=fresh.length?fresh.map(j=>now[j].w.toUpperCase()).join(' and ')+'! '+CH[S.k%4]:'';
  if(fresh.length){$('pts').textContent=total(S.b);$('pts').className='';void $('pts').offsetWidth;$('pts').className='up';const seen=new Set();
   fresh.forEach((j,k)=>{[523,659,784,1047].forEach((f,m)=>tone(f,.2+k*.3+m*.07));
@@ -233,7 +241,9 @@ function end(first){view('end');const s=total(S.b),hit=new Set(read(S.b).flatMap
 const wait=()=>{const d=new Date(),s=Math.ceil((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/6e4);return`New letters in ${s>59?(s/60|0)+'h ':''}${s%60}m`};
 function tick(){$('next').textContent=wait()}
 setInterval(()=>{if(!$('end').hidden)tick()},2e4);
-$('frame').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)place(+b.dataset.i,e.detail===0)});
+$('frame').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,key=e.detail===0;
+ // let the switch finish its tick before its square is replaced
+ b.matches('.tap')?setTimeout(()=>place(i)):place(i,key)});
 $('frame').addEventListener('keydown',e=>{const d={ArrowUp:-4,ArrowDown:4,ArrowLeft:-1,ArrowRight:1}[e.key],b=e.target.closest('[data-i]');if(!d||!b)return;e.preventDefault();for(let i=+b.dataset.i+d;i>=0&&i<16;i+=d){const t=cell(i).querySelector('.e');if(t)return t.focus()}});
 $('go').onclick=()=>start(true);$('prac').onclick=$('again').onclick=()=>start(false);$('back').onclick=$('homeB').onclick=home;
 $('reveal').onclick=()=>{$('perfQ').hidden=false;$('reveal').hidden=true};
