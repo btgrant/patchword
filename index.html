@@ -117,7 +117,8 @@ main{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translate
 <style>
 #end{max-width:480px;margin:auto;padding:18px 16px 36px;text-align:center}
 #score{font:400 clamp(26px,7.7vw,40px)/1.1 Caprasimo,Georgia,serif}#score b{font-weight:400;font-size:1.7em;color:var(--hot)}
-#verdict{font-size:19px;font-weight:800;margin:2px 0 14px}
+#verdict{font-size:15px;font-weight:700;margin:4px 0 14px}#verdict b{display:inline-block;font-weight:900;font-size:20px;line-height:1.2;background:var(--ink);color:#fff3d1;border-radius:99px;padding:5px 18px 6px}
+#verdict span{display:flex;gap:4px;justify-content:center;margin:8px 0 3px}#verdict i{width:20px;height:8px;border-radius:4px;background:#40173c26}#verdict .on{background:var(--hot)}
 .quilt{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#fff3d1;padding:3px;width:min(56%,220px);margin:0 auto 14px;transform:rotate(-2deg);box-shadow:0 8px 0 #40173c22;font-size:30px}
 .quilt .off{opacity:.42}
 .words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-weight:900;margin-bottom:18px}.words span{background:var(--soft);border-radius:99px;padding:4px 13px}#perfW span{background:#5d2c57}
@@ -125,7 +126,7 @@ main{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translate
 #perfect{background:var(--ink);color:#fff3d1;margin:22px -16px;padding:20px 16px 22px}
 #perfect h2{font:400 26px/1.1 Caprasimo,Georgia,serif;margin-bottom:4px}#perfect button{margin-top:14px;box-shadow:0 4px 0 #1f081d}#perfect .quilt{margin-top:16px;background:#5d2c57}#perfect .words{margin:0}
 #shareBox{white-space:pre-line;background:var(--soft);border-radius:12px;padding:12px;width:min(100%,330px);overflow-wrap:anywhere;margin:0 auto 18px;line-height:1.3;user-select:all;-webkit-user-select:all}
-#mine{font-size:25px;margin-bottom:22px}
+#mine{font-size:22px;margin-bottom:20px;width:min(50%,188px)}
 #tell{background:var(--hot);color:#fff;border-radius:18px;padding:18px 16px;margin-bottom:18px}#tell h2{font:400 25px/1.15 Caprasimo,Georgia,serif;margin-bottom:4px}
 #tell p{margin-bottom:14px}#tell input{display:block;width:100%;margin:0 0 8px;font:800 18px Nunito,sans-serif;color:var(--ink);text-align:center;background:#fff;border:0;border-radius:12px;padding:10px;min-height:50px}
 #share{width:100%;min-height:62px;font-size:22px;background:var(--ink);color:#fff;box-shadow:0 4px 0 #1f081d}#share:active{box-shadow:0 1px 0 #1f081d}#tell #shareBox{color:var(--ink);margin:12px 0 0;width:100%}#remind{margin-bottom:12px}#remT .row{margin:10px 0}.fine{font-size:15px}
@@ -160,7 +161,29 @@ function read(b){return LINES.map(l=>{const t=l.map(i=>b[i]||'.').join('');
  return WORDS.has(t)?{w:t,v:10,at:l}:null})}
 const total=b=>read(b).reduce((a,x)=>a+(x?x.v:0),0);
 const fab=c=>'f'+(c.charCodeAt()*7+1)%6,patch=(c,k='')=>`<div class="p ${fab(c)} ${k}"><b>${c.toUpperCase()}</b></div>`;
-let ac;const tone=(f,t=0,d=.22)=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.16,n+.01);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch{}};
+/* ---------- sound ---------- all made in the browser, no audio files */
+let ac,bus;const audio=()=>{if(!ac){ac=new AudioContext();bus=ac.createDynamicsCompressor();bus.threshold.value=-14;bus.ratio.value=5;bus.connect(ac.destination)}ac.resume?.()?.catch(()=>{});return ac.currentTime};
+const snd=f=>{if(sound)try{f(audio())}catch{}};
+const env=(t,v,d,a=.005)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(bus);return g};
+const osc=(type,f,t,d,out)=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.connect(out);o.start(t);o.stop(t+d);return o};
+const tone=(f,t=0,d=.22)=>snd(n=>osc('triangle',f,n+t,d,env(n+t,.16,d,.01)));
+/* a bell is a few pure tones, with the high ones fading first */
+const bell=(f,t=0,v=.2,d=1.7)=>snd(n=>[[1,1,1],[2,.45,.7],[2.76,.24,.42],[5.4,.1,.2]].forEach(([m,a,l])=>osc('sine',f*m,n+t,d*l,env(n+t,v*a,d*l))));
+const SCALE=[523,587,659,784,880,1047,1175,1319];
+const hiss=(sec,shape)=>{const b=ac.createBuffer(1,Math.ceil(sec*ac.sampleRate),ac.sampleRate),d=b.getChannelData(0);shape(d,ac.sampleRate);return b};
+const through=(b,t,f,q,out)=>{const s=ac.createBufferSource(),p=ac.createBiquadFilter();s.buffer=b;p.type='bandpass';p.frequency.value=f;p.Q.value=q;s.connect(p).connect(out);s.start(t);return p};
+/* the crowd: clapping, a roar and voices, all growing with the score */
+function cheer(score,wait=.35){if(!score){bell(392,wait,.12);bell(330,wait+.28,.12);return}
+ snd(n=>{const x=score/80,t=n+wait,d=1.4+2.8*x,swell=(v,a)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+d*.5);g.gain.linearRampToValueAtTime(.0001,t+d);g.connect(bus);return g};
+  const claps=hiss(d,(b,sr)=>{for(let k=0,c=16+Math.round(x*x*230);k<c;k++){const at=Math.random()*(b.length-sr*.06)|0,a=.35+Math.random()*.65;for(let i=0;i<sr*.05;i++)b[at+i]+=(Math.random()*2-1)*a*Math.exp(-i/(sr*.008))}});
+  through(claps,t,1500,.6,swell(.75+.35*x,.12));
+  if(x>.2){const roar=hiss(d,b=>{let p=0;for(let i=0;i<b.length;i++){p=.97*p+.03*(Math.random()*2-1);b[i]=p*5+(Math.random()*2-1)*.25}});through(roar,t,850,.7,swell(.75*x*x,.45));through(roar,t,2100,1.1,swell(.3*x*x,.6))}
+  for(let k=0,c=Math.round(x*x*16);k<c;k++){const at=t+.1+Math.random()*d*.45,l=.6+Math.random()*.8,f=230+Math.random()*300,p=ac.createBiquadFilter();p.type='bandpass';p.frequency.value=800+Math.random()*700;p.Q.value=3;p.connect(env(at,.05+.05*x,l,.12));const o=osc('sawtooth',f,at,l,p);o.frequency.linearRampToValueAtTime(f*1.45,at+l*.35);o.frequency.linearRampToValueAtTime(f*1.1,at+l)}
+  if(x>=.6)for(const at of[.5,1.25]){const o=osc('sine',1700,t+at,.5,env(t+at,.035,.5,.05));o.frequency.linearRampToValueAtTime(2700,t+at+.2);o.frequency.linearRampToValueAtTime(2000,t+at+.5)}})}
+/* sharing: a soft whoosh up into three bells */
+function swish(){snd(n=>{const p=through(hiss(.45,b=>{for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}),n,500,1.2,env(n,.22,.45,.2));p.frequency.exponentialRampToValueAtTime(4200,n+.4)});[784,1047,1319].forEach((f,i)=>bell(f,.2+i*.1,.16,1.3))}
+/* a name for every score */
+const LEVELS=['Loose Thread','First Stitch','Patch Maker','Happy Quilter','Quilting Bee','Master Quilter','Blue Ribbon','Best in Show','Perfect Quilt'],level=s=>LEVELS[Math.min(8,s/10|0)];
 const view=v=>{for(const x of['home','play','end'])$(x).hidden=x!==v;scrollTo(0,0)};
 const save=()=>{if(S.daily)put('patchword-day',S)};
 const streak=()=>{let n=dayNo(),s=0;if(!(n in hist))n--;while(n in hist){s++;n--}return s};
@@ -224,16 +247,16 @@ function place(i,key){if(!S||S.k>15||S.b[i]||performance.now()-lastTap<140)retur
  tone(300+S.k*9,.1,.1);buzz(fresh.length>0);
  $('news').textContent=fresh.length?fresh.map(j=>now[j].w.toUpperCase()).join(' and ')+'! '+CH[S.k%4]:'';
  if(fresh.length){$('pts').textContent=total(S.b);$('pts').className='';void $('pts').offsetWidth;$('pts').className='up';const seen=new Set();
-  fresh.forEach((j,k)=>{[523,659,784,1047].forEach((f,m)=>tone(f,.2+k*.3+m*.07));
+  fresh.forEach((j,k)=>{const f=SCALE[Math.min(7,now.filter(Boolean).length-fresh.length+k)];bell(f,.2+k*.28);bell(f*1.5,.33+k*.28,.13);
    now[j].at.forEach((c,n)=>{if(seen.has(c))return;seen.add(c);const d=cell(c);d.classList.remove('glow');void d.offsetWidth;d.style.setProperty('--d',180+n*90+'ms');d.classList.add('glow');clearTimeout(d.t);d.t=setTimeout(()=>d.classList.remove('glow'),1500+n*90)});
    if(!still.matches){const p=document.createElement('div');p.className='plus';p.textContent='+10';p.style.left=j<4?'50%':(j-4)*25+12.5+'%';p.style.top=j<4?j*25+'%':'0%';$('frame').append(p);setTimeout(()=>p.remove(),1600)}})}
  if(S.k>15){if(S.daily){hist[S.n]=total(S.b);put('patchword-hist',hist)}const me=S;setTimeout(()=>{if(S===me&&!$('play').hidden)end(true)},fresh.length?1900:900)}
  else if(key)$('frame').querySelector('.e')?.focus()}
 const squares=()=>{const n=Array(16).fill(0);read(S.b).forEach(x=>x?.at.forEach(i=>n[i]++));return[0,4,8,12].map(r=>n.slice(r,r+4).map(x=>['⬜','🟨','🟥'][x]).join('')).join('\n')};
-const share=()=>S.daily?`I got ${total(S.b)} out of 80 on today's Patchword!\n${squares()}\nI think you'd love it. We get the same letters every day. Can you beat me?\n${myLink()}`:`I got ${total(S.b)} out of 80 on a Patchword practice quilt!\n${squares()}\nI think you'd love it. There's a new one every day.\n${HOME}`;
+const share=()=>S.daily?`I got ${total(S.b)} out of 80 on today's Patchword! Level: ${level(total(S.b))}\n${squares()}\nI think you'd love it. We get the same letters every day. Can you beat me?\n${myLink()}`:`I got ${total(S.b)} out of 80 on a Patchword practice quilt!\n${squares()}\nI think you'd love it. There's a new one every day.\n${HOME}`;
 const list=b=>read(b).filter(Boolean).map(x=>`<span>${x.w.toUpperCase()}</span>`).join('');
 function end(first){view('end');const s=total(S.b),hit=new Set(read(S.b).flatMap(x=>x?x.at:[]));
- $('score').innerHTML=`You got <b>${s}</b> out of 80!`;if(first===true&&s&&!still.matches){const t0=performance.now(),b=$('score').firstElementChild,me=S,f=t=>{if(S!==me)return;const k=Math.min(1,Math.max(0,t-t0)/650);b.textContent=Math.round(s*k/10)*10;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{if(S===me)b.textContent=s},900)}$('nameIn').value=me.name;$('nameIn').hidden=!!me.name;$('verdict').textContent=s===80?'Perfect. Frame it.':s>=50?'Best in show':s>=40?'Blue ribbon':s>=30?'Beautiful work':s>=20?'Warm and cozy':s>=10?'A good start':'A fresh quilt tomorrow';
+ $('score').innerHTML=`You got <b>${s}</b> out of 80!`;if(first===true&&s&&!still.matches){const t0=performance.now(),b=$('score').firstElementChild,me=S,f=t=>{if(S!==me)return;const k=Math.min(1,Math.max(0,t-t0)/650);b.textContent=Math.round(s*k/10)*10;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{if(S===me)b.textContent=s},900)}$('nameIn').value=me.name;$('nameIn').hidden=!!me.name;$('verdict').innerHTML=`<b>${level(s)}</b><span aria-hidden="true">${'<i class="on"></i>'.repeat(s/10)}${'<i></i>'.repeat(8-s/10)}</span>${s<80?`Next level: ${level(s+10)}`:'The highest level there is'}`;if(first===true)cheer(s);
  $('mine').innerHTML=S.b.map((c,i)=>patch(c,hit.has(i)?'hit':'off')).join('');[...$('mine').children].forEach((e,i)=>e.style.setProperty('--n',i));$('mineW').innerHTML=list(S.b)||'No words this time.';$('again').textContent=S.daily?'Practice':'Another one';
  $('shareBox').hidden=true;$('share').textContent='Share Patchword';$('endBoard').hidden=$('remind').hidden=!S.daily;if(S.daily){boards();sync()}
  if(!S.daily)$('endBoard').hidden=true;$('perfect').hidden=s===80;$('perfQ').hidden=true;$('reveal').hidden=false;const p=[...Q[0]];$('perf').innerHTML=p.map(c=>patch(c)).join('');$('perfW').innerHTML=list(p);
@@ -248,7 +271,7 @@ $('frame').addEventListener('keydown',e=>{const d={ArrowUp:-4,ArrowDown:4,ArrowL
 $('go').onclick=()=>start(true);$('prac').onclick=$('again').onclick=()=>start(false);$('back').onclick=$('homeB').onclick=home;
 $('reveal').onclick=()=>{$('perfQ').hidden=false;$('reveal').hidden=true};
 const sl=()=>{$('snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path d="${sound?'M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11':'M16 9.500l5 5M21 9.500l-5 5'}"/></svg>`;$('snd').setAttribute('aria-label',sound?'Turn sound off':'Turn sound on')};$('snd').onclick=()=>{sound=!sound;put('patchword-snd',sound);sl()};sl();
-$('share').onclick=async()=>{const v=tidy($('nameIn').value);if(v&&v!==me.name){me.name=v;put('patchword-me',me);$('nameIn').hidden=true;boards()}
+$('share').onclick=async()=>{swish();const v=tidy($('nameIn').value);if(v&&v!==me.name){me.name=v;put('patchword-me',me);$('nameIn').hidden=true;boards()}
  const text=share(),b=$('share');
  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);b.textContent='Copied! Paste it to them'}catch{$('shareBox').textContent=text;$('shareBox').hidden=false;getSelection().selectAllChildren($('shareBox'));b.textContent='Copy the text below'}};
