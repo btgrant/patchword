@@ -12,8 +12,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@600;800;900&display=swap">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 :root{--bg:#ffd976;--ink:#40173c;--soft:#ffecb8;--hot:#e8452f;--plum:#7a2a63}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -21,7 +23,10 @@ body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:600 
 h1,h2,p{margin:0}
 button{font:900 18px/1.1 Nunito,system-ui,sans-serif;border:0;border-radius:12px;min-height:50px;padding:12px 20px;cursor:pointer;background:var(--soft);color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.main{background:var(--hot);color:#fff}
+button,.btn{box-shadow:0 4px 0 #40173c2e;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #40173c2e}
+.main{background:var(--hot);color:#fff;box-shadow:0 4px 0 #a82a1a}.main:active{box-shadow:0 1px 0 #a82a1a}
+main{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}
 .btn{font-weight:900;font-size:18px;background:var(--soft);color:var(--ink);text-decoration:none;border-radius:12px;min-height:50px;padding:13px 20px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 [hidden]{display:none!important}
@@ -46,13 +51,16 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #hero .p{font-size:clamp(28px,8vw,56px)}
 .intro{max-width:480px;padding:0 18px 28px;text-align:center}
 .intro .tag{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:16px}
-#homeStat{margin:10px 0 16px;font-weight:800}
+#homeStat{margin:4px 0 18px;font-weight:800}
 .board{background:var(--soft);border-radius:14px;padding:14px 14px 12px;margin:0 0 18px;text-align:left}
 .board h2{font:400 23px/1.1 Caprasimo,Georgia,serif;margin-bottom:8px;text-align:center}
 .board ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .board li{display:grid;grid-template-columns:26px 1fr auto;align-items:center;font-weight:800;font-size:18px;padding:7px 10px;border-radius:9px;background:#fff8e6}
 .board li.me{background:var(--ink);color:#fff3d1}.board li span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board p{text-align:center;font-size:16px;margin-top:8px}
+.intro .row{flex-direction:column;align-items:center}#go{width:min(100%,320px);min-height:60px;font-size:21px}#prac{background:none;box-shadow:none;min-height:44px;padding:8px 16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+#rules{text-align:left;background:var(--soft);border-radius:14px;padding:0 16px}#rules summary{font-weight:900;min-height:50px;display:flex;align-items:center;justify-content:center;cursor:pointer;list-style:none}#rules summary::-webkit-details-marker{display:none}
+#rules[open]{padding-bottom:16px}.eg{display:flex;align-items:center;justify-content:center;gap:3px;margin:0 0 14px;font-size:24px}.eg .p{width:50px}.eg span{font:400 26px/1 Caprasimo,Georgia,serif;color:var(--hot);margin-left:10px}
 .how{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}
 </style>
 <main id="home">
@@ -62,42 +70,45 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <div class="row"><button class="main" id="go">Play today's quilt</button><button id="prac">Practice</button></div>
 <p id="homeStat"></p>
 <section class="board" id="homeBoard" hidden></section>
+<details id="rules"><summary>How to play</summary>
+<div class="eg" id="eg" aria-hidden="true"></div>
 <ul class="how">
 <li><b>Tap a square</b> to sew in the letter you're holding. It stays where you put it.</li>
 <li><b>Spell across and down.</b> Each four-letter word scores 10. Shorter words don't count.</li>
 <li><b>Everyone gets the same letters.</b> See who sews the best quilt.</li>
-</ul>
+</ul></details>
 </div>
 </main>
 
 <style>
-#play{min-height:100%;max-width:440px;margin:auto;padding:4px 14px 14px;display:flex;flex-direction:column;gap:10px}
-.bar{display:flex;align-items:center;justify-content:space-between}
-.bar button{background:none;min-height:44px;padding:8px 4px;font-size:16px}
-#pts{font:400 34px/1 Caprasimo,Georgia,serif}
-#hand{display:flex;align-items:flex-end;justify-content:center;gap:12px;min-height:92px}
-#hand .p{width:52px;font-size:24px}#hand .now{width:90px;font-size:42px;animation:deal .25s ease-out}
-#hand span{font-size:15px;font-weight:800;padding-bottom:4px;width:52px}
-@keyframes deal{from{transform:translateX(50px) scale(.7);opacity:.3}}
-#frame{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 34px;gap:4px;align-self:center;width:min(100%,calc(100vh - 262px + 34px));min-width:min(100%,290px)}
-#frame button{min-height:0;padding:0;font-size:clamp(28px,9vw,40px);width:100%}
-#frame .e{background:var(--soft);border:2px dashed #c98f2f;border-radius:5px;aspect-ratio:1}
-#frame .e:hover{background:#fff6dc}
-#frame .last{animation:sew .3s}@keyframes sew{0%{transform:scale(1.35) rotate(5deg)}60%{transform:scale(.94)}}
+#play{min-height:100%;max-width:440px;margin:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center}
+.bar button{background:none;box-shadow:none;min-height:48px;padding:0;display:grid;place-items:center}.bar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bar div{line-height:1}#pts{display:inline-block;font:400 38px/1 Caprasimo,Georgia,serif}#pts.up{animation:up .5s}@keyframes up{35%{transform:scale(1.35);color:var(--hot)}}
+#which{display:block;font-size:14px;font-weight:800;margin-top:3px}
+#hand{display:grid;grid-template-columns:1fr 92px 1fr;align-items:end;gap:14px;min-height:92px}
+#hand .p{width:50px;font-size:23px;box-shadow:0 3px 0 #40173c2e}#hand .now{width:92px;font-size:43px;box-shadow:0 6px 0 #40173c2e}
+#left{font-weight:800;font-size:16px;text-align:right;line-height:1.1}#left b{display:block;font:400 26px/1 Caprasimo,Georgia,serif}
+#nexts{display:flex;gap:7px}#nexts .p+.p{width:42px;font-size:19px;align-self:end;opacity:.75}
+#frame{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-self:center;width:min(100%,max(270px,calc(100vh - 236px)));width:min(100%,max(270px,calc(100dvh - 236px)));background:#fff3d1;padding:5px;border-radius:9px;box-shadow:0 9px 0 #40173c22;margin-block:auto;font-size:clamp(28px,9.4vw,42px)}
+#frame>div{position:relative;aspect-ratio:1}#frame .p{width:100%}
+#frame .e{position:absolute;inset:0;min-height:0;width:100%;padding:0;background:var(--soft);border:2px dashed #d9a648;border-radius:5px;box-shadow:none;transition:background .12s,transform .08s;color:var(--ink)}
+#frame .e:active{background:#ffe08a;transform:scale(.94)}
+@media(hover:hover){#frame .e:hover{background:#fff8e6}#frame .e:hover::after{content:attr(data-c);font:400 .95em/1 Caprasimo,Georgia,serif;font-size:clamp(28px,9.4vw,42px);opacity:.35}}
 #frame .hit::before{border:3px solid #fff}
 /* a finished word lights up letter by letter */
 #frame .glow{z-index:2}#frame .glow b{animation:lit 1s ease-out var(--d) both}
-#frame .glow::after{content:"";position:absolute;inset:-4px;border:5px solid #fff;border-radius:9px;box-shadow:0 0 0 3px var(--ink);opacity:0;animation:ring 1s ease-out var(--d)}
+#frame .glow .p::after{content:"";position:absolute;inset:-4px;border:5px solid #fff;border-radius:9px;box-shadow:0 0 0 3px var(--ink);opacity:0;animation:ring 1s ease-out var(--d)}
 @keyframes lit{0%{transform:none;background:#fff8e6}25%{transform:scale(1.4) rotate(-6deg);background:#ffe14d}65%{transform:scale(1.2);background:#ffe14d}100%{transform:none;background:#fff8e6}}
 @keyframes ring{20%,65%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#frame .glow b{background:#ffe14d}}
-#frame i{font:900 17px/1 Nunito,sans-serif;display:grid;place-items:center;color:var(--hot);border-radius:8px;min-height:28px}
-#frame .got{background:var(--ink);color:#fff}#frame .pop{animation:sew .45s}
-#news{min-height:28px;text-align:center;font-weight:800;font-size:19px}
+#frame .plus{position:absolute;z-index:5;aspect-ratio:auto;translate:-50% -50%;font:400 30px/1 Caprasimo,Georgia,serif;color:#fff;background:var(--hot);border-radius:99px;padding:8px 14px;pointer-events:none;opacity:0;animation:plus 1.15s ease-out .35s}
+@keyframes plus{0%{opacity:0;transform:translateY(10px) scale(.5)}20%{opacity:1;transform:scale(1.12)}32%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-34px)}}
+#news{min-height:30px;text-align:center;font-weight:800;font-size:20px;margin-top:4px}
 </style>
 <main id="play" hidden>
-<div class="bar"><button id="back">Back</button><span id="pts" aria-live="polite">0</span><button id="snd"></button></div>
-<div id="hand"></div>
+<div class="bar"><button id="back" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><span id="pts" aria-live="polite">0</span><span id="which"></span></div><button id="snd"></button></div>
+<div id="hand"><div id="left"></div><div id="nowBox"></div><div id="nexts"></div></div>
 <div id="frame"></div>
 <p id="news" role="status"></p>
 </main>
@@ -108,15 +119,16 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #verdict{font-size:19px;font-weight:800;margin:2px 0 14px}
 .quilt{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#fff3d1;padding:3px;width:min(56%,220px);margin:0 auto 14px;transform:rotate(-2deg);box-shadow:0 8px 0 #40173c22;font-size:30px}
 .quilt .off{opacity:.42}
-.words{font-weight:800;margin-bottom:18px;text-wrap:balance}
+.words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-weight:900;margin-bottom:18px}.words span{background:var(--soft);border-radius:99px;padding:4px 13px}#perfW span{background:#5d2c57}
+#mine .p{animation:lay .34s ease-out calc(var(--n)*32ms) backwards}@keyframes lay{from{opacity:0;scale:.4;rotate:-14deg}}#tell{animation:in .4s ease-out .45s backwards}
 #perfect{background:var(--ink);color:#fff3d1;margin:22px -16px;padding:20px 16px 22px}
-#perfect h2{font:400 26px/1.1 Caprasimo,Georgia,serif;margin-bottom:4px}#perfect button{margin-top:12px}#perfect .quilt{margin-top:16px;background:#5d2c57}#perfect .words{margin:0}
+#perfect h2{font:400 26px/1.1 Caprasimo,Georgia,serif;margin-bottom:4px}#perfect button{margin-top:14px;box-shadow:0 4px 0 #1f081d}#perfect .quilt{margin-top:16px;background:#5d2c57}#perfect .words{margin:0}
 #shareBox{white-space:pre-line;background:var(--soft);border-radius:12px;padding:12px;width:min(100%,330px);overflow-wrap:anywhere;margin:0 auto 18px;line-height:1.3;user-select:all;-webkit-user-select:all}
 #mine{font-size:25px;margin-bottom:22px}
 #tell{background:var(--hot);color:#fff;border-radius:18px;padding:18px 16px;margin-bottom:18px}#tell h2{font:400 25px/1.15 Caprasimo,Georgia,serif;margin-bottom:4px}
 #tell p{margin-bottom:14px}#tell input{display:block;width:100%;margin:0 0 8px;font:800 18px Nunito,sans-serif;color:var(--ink);text-align:center;background:#fff;border:0;border-radius:12px;padding:10px;min-height:50px}
-#share{width:100%;min-height:62px;font-size:22px;background:var(--ink);color:#fff}#tell #shareBox{color:var(--ink);margin:12px 0 0;width:100%}#remind{margin-bottom:12px}#remT .row{margin:10px 0}.fine{font-size:15px}
-#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:15px}#stats b{display:block;font:400 30px/1.1 Caprasimo,Georgia,serif}
+#share{width:100%;min-height:62px;font-size:22px;background:var(--ink);color:#fff;box-shadow:0 4px 0 #1f081d}#share:active{box-shadow:0 1px 0 #1f081d}#tell #shareBox{color:var(--ink);margin:12px 0 0;width:100%}#remind{margin-bottom:12px}#remT .row{margin:10px 0}.fine{font-size:15px}
+#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:15px;font-weight:800;background:var(--soft);border-radius:14px;padding:14px 4px}#stats b{display:block;font:400 30px/1.1 Caprasimo,Georgia,serif}
 #next{margin-top:14px;font-weight:800}
 </style>
 <main id="end" hidden>
@@ -125,11 +137,11 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <section id="tell"><h2>Know someone who'd love this?</h2><p>Share it with them and play together every day.</p>
 <input id="nameIn" maxlength="14" autocomplete="given-name" placeholder="Your first name" aria-label="Your first name, so they know it's from you">
 <button id="share"></button><p id="shareBox" hidden></p></section>
-<p class="words" id="mineW"></p>
+<div class="words" id="mineW"></div>
 <section class="board" id="endBoard"></section>
 <section id="remind"><button id="remB">Remind me every day</button><div id="remT" hidden><p>When do you like to play?</p><div class="row" id="times"></div><p class="fine">This adds a daily reminder to your phone's calendar.</p></div></section>
 <div class="row" id="more"><button id="again">Practice</button><button id="homeB">Home</button></div>
-<section id="perfect"><h2>There was a perfect quilt</h2><p>These same letters can make eight four-letter words, for 80.</p><button id="reveal">Show me</button><div id="perfQ" hidden><div class="quilt" id="perf"></div><p class="words" id="perfW"></p></div></section>
+<section id="perfect"><h2>There was a perfect quilt</h2><p>These same letters can make eight four-letter words, for 80.</p><button id="reveal">Show me</button><div id="perfQ" hidden><div class="quilt" id="perf"></div><div class="words" id="perfW"></div></div></section>
 <div id="stats"></div><p id="next"></p>
 </main>
 
@@ -180,40 +192,52 @@ function board(el){const day=dayNo(),rows=Object.values(pals[day]??{}).map(p=>({
 const boards=()=>{board($('homeBoard'));board($('endBoard'))};
 function home(){$('tag').textContent=dare&&!(dayNo() in hist)?`${dare.name} scored ${dare.score} today. Can you beat it?`:'Sixteen letters, dealt one at a time. Sew them into words.';boards();sync();
 const n=dayNo(),d=get('patchword-day',null);$('go').textContent=n in hist?"See today's quilt":d?.n===n&&d.k?'Keep sewing':"Play today's quilt";
- $('homeStat').textContent='Quilt '+n+(streak()?', '+streak()+'-day streak':'');view('home')}
+ const k=streak();$('homeStat').textContent=(n in hist?wait():'Quilt '+n)+(k>1?` · ${k}-day streak`:'');$('rules').open=!Object.keys(hist).length;view('home')}
 function start(daily){const n=dayNo(),d=daily&&get('patchword-day',null);
  S=d&&d.n===n?d:{daily,n,i:daily?((n-1)%DAYS+DAYS)%DAYS:DAYS+pn++%(QUILTS.length-DAYS),b:Array(16).fill(null),k:0};if(!daily)put('patchword-prac',pn);
- Q=QUILTS[S.i];if(S.k>15)return end();view('play');draw(-1,S.k?'Welcome back.':'Start anywhere.')}
-function draw(last,news,fresh=[]){const r=read(S.b),hit=new Set(r.flatMap(x=>x?x.at:[])),glow=new Map();
- fresh.forEach(j=>r[j].at.forEach((i,n)=>glow.has(i)||glow.set(i,n)));
- $('pts').textContent=total(S.b);$('news').textContent=news;
- const q=Q[1].slice(S.k);$('hand').innerHTML=`<span>${16-S.k} left</span>`+(q[0]?patch(q[0],'now'):'')+(q[1]?patch(q[1]):'<span></span>')+(q[2]?patch(q[2]):'');
- $('hand').setAttribute('aria-label',q[0]?`Holding ${q[0]}. Next: ${[...q.slice(1,3)].join(', ')}`:'');
- let h='';const badge=j=>`<i class="${r[j]?'got':''} ${fresh.includes(j)?'pop':''}">${r[j]?r[j].v:''}</i>`;
- for(let y=0;y<4;y++){for(let x=0;x<4;x++){const i=y*4+x,c=S.b[i],a=`Row ${y+1}, column ${x+1}, `;
-  h+=c?`<div class="p ${fab(c)} ${hit.has(i)?'hit':''} ${i===last?'last':''} ${glow.has(i)?'glow':''}" role="img" aria-label="${a+c}" style="font-size:clamp(28px,9vw,40px);--d:${(glow.get(i)??0)*90}ms"><b>${c.toUpperCase()}</b></div>`:`<button class="e" data-i="${i}" aria-label="${a}empty"></button>`}h+=badge(y)}
- for(let x=0;x<4;x++)h+=badge(4+x);$('frame').innerHTML=h}
-const CH=['Nice.','Lovely.','Sweet.','Look at you.'];
-function place(i){if(!S||S.k>15||S.b[i])return;const was=read(S.b);S.b[i]=Q[1][S.k++];const now=read(S.b),fresh=now.map((x,j)=>x&&x.w!==was[j]?.w?j:-1).filter(j=>j>=0);
- tone(330+S.k*8,0,.1);fresh.forEach((j,k)=>{(now[j].v===10?[523,659,784,1047]:[523,659]).forEach((f,m)=>tone(f,.08+k*.3+m*.07))});
- save();draw(i,fresh.length?fresh.map(j=>now[j].w.toUpperCase()).join(' and ')+(fresh.some(j=>now[j].v===10)?'! '+CH[S.k%4]:'.'):'',fresh);
- if(S.k>15){if(S.daily){hist[S.n]=total(S.b);put('patchword-hist',hist)}const me=S;setTimeout(()=>{if(S===me&&!$('play').hidden)end()},fresh.length?1900:1000)}
- else $('frame').querySelector('.e')?.focus({preventScroll:true})}
+ Q=QUILTS[S.i];if(S.k>15)return end();view('play');draw(S.k?'Welcome back.':'Tap any square to start.')}
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+/* slide an element in from where another one was */
+const from=(el,a,ms,ease='cubic-bezier(.3,1.25,.5,1)')=>{if(!el||!a||still.matches)return;const b=el.getBoundingClientRect();if(!b.width)return;
+ el.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`},{transform:'none'}],{duration:ms,easing:ease})};
+const cell=i=>$('frame').children[i],spot=i=>`Row ${(i/4|0)+1}, column ${i%4+1}, `;
+function fill(i){const c=S.b[i],d=cell(i);d.innerHTML=c?patch(c):`<button class="e" data-i="${i}" aria-label="${spot(i)}empty"></button>`;if(c){d.firstChild.setAttribute('role','img');d.firstChild.setAttribute('aria-label',spot(i)+c)}}
+function hand(){const q=Q[1].slice(S.k);$('nowBox').innerHTML=q[0]?patch(q[0],'now'):'';$('nexts').innerHTML=[...q.slice(1,3)].map(c=>patch(c)).join('');
+ $('left').innerHTML=q.length?`<b>${q.length}</b>left`:'';$('hand').setAttribute('aria-label',q[0]?`Holding ${q[0]}. Next: ${[...q.slice(1,3)].join(', ')}`:'');
+ for(const e of document.querySelectorAll('#frame .e'))e.dataset.c=(q[0]??'').toUpperCase()}
+const mark=()=>{const hit=new Set(read(S.b).flatMap(x=>x?x.at:[]));for(let i=0;i<16;i++)cell(i).firstChild.classList.toggle('hit',hit.has(i))};
+function draw(news){$('frame').innerHTML='<div></div>'.repeat(16);for(let i=0;i<16;i++)fill(i);mark();hand();$('pts').textContent=total(S.b);$('which').textContent=S.daily?'Quilt '+S.n:'Practice';$('news').textContent=news}
+const CH=['Nice.','Lovely.','Sweet.','Look at you.'];let lastTap=0;
+function place(i,key){if(!S||S.k>15||S.b[i]||performance.now()-lastTap<140)return;lastTap=performance.now();
+ const box=e=>e?.getBoundingClientRect(),nx=$('nexts').children,was=[box($('nowBox').firstChild),box(nx[0]),box(nx[1])],old=read(S.b);
+ S.b[i]=Q[1][S.k++];const now=read(S.b),fresh=now.map((x,j)=>x&&!old[j]?j:-1).filter(j=>j>=0);save();
+ fill(i);hand();mark();from(cell(i).firstChild,was[0],240);from($('nowBox').firstChild,was[1],260);from(nx[0],was[2],260);
+ if(nx[1]&&!still.matches)nx[1].animate([{opacity:0,transform:'translateX(20px)'},{}],{duration:260});
+ tone(300+S.k*9,.1,.1);try{navigator.vibrate?.(fresh.length?[12,60,24]:8)}catch{}
+ $('news').textContent=fresh.length?fresh.map(j=>now[j].w.toUpperCase()).join(' and ')+'! '+CH[S.k%4]:'';
+ if(fresh.length){$('pts').textContent=total(S.b);$('pts').className='';void $('pts').offsetWidth;$('pts').className='up';const seen=new Set();
+  fresh.forEach((j,k)=>{[523,659,784,1047].forEach((f,m)=>tone(f,.2+k*.3+m*.07));
+   now[j].at.forEach((c,n)=>{if(seen.has(c))return;seen.add(c);const d=cell(c);d.classList.remove('glow');void d.offsetWidth;d.style.setProperty('--d',180+n*90+'ms');d.classList.add('glow');clearTimeout(d.t);d.t=setTimeout(()=>d.classList.remove('glow'),1500+n*90)});
+   if(!still.matches){const p=document.createElement('div');p.className='plus';p.textContent='+10';p.style.left=j<4?'50%':(j-4)*25+12.5+'%';p.style.top=j<4?j*25+'%':'0%';$('frame').append(p);setTimeout(()=>p.remove(),1600)}})}
+ if(S.k>15){if(S.daily){hist[S.n]=total(S.b);put('patchword-hist',hist)}const me=S;setTimeout(()=>{if(S===me&&!$('play').hidden)end(true)},fresh.length?1900:900)}
+ else if(key)$('frame').querySelector('.e')?.focus()}
 const squares=()=>{const n=Array(16).fill(0);read(S.b).forEach(x=>x?.at.forEach(i=>n[i]++));return[0,4,8,12].map(r=>n.slice(r,r+4).map(x=>['⬜','🟨','🟥'][x]).join('')).join('\n')};
 const share=()=>S.daily?`I got ${total(S.b)} out of 80 on today's Patchword!\n${squares()}\nI think you'd love it. We get the same letters every day. Can you beat me?\n${myLink()}`:`I got ${total(S.b)} out of 80 on a Patchword practice quilt!\n${squares()}\nI think you'd love it. There's a new one every day.\n${HOME}`;
-const list=b=>read(b).filter(Boolean).sort((a,b)=>b.v-a.v).map(x=>x.w.toUpperCase()).join(', ');
-function end(){view('end');const s=total(S.b),hit=new Set(read(S.b).flatMap(x=>x?x.at:[]));
- $('score').innerHTML=`You got <b>${s}</b> out of 80!`;$('nameIn').value=me.name;$('nameIn').hidden=!!me.name;$('verdict').textContent=s===80?'Perfect. Frame it.':s>=50?'Best in show':s>=40?'Blue ribbon':s>=30?'Beautiful work':s>=20?'Warm and cozy':s>=10?'A good start':'A fresh quilt tomorrow';
- $('mine').innerHTML=S.b.map((c,i)=>patch(c,hit.has(i)?'':'off')).join('');$('mineW').textContent=list(S.b)||'No words this time.';
+const list=b=>read(b).filter(Boolean).map(x=>`<span>${x.w.toUpperCase()}</span>`).join('');
+function end(first){view('end');const s=total(S.b),hit=new Set(read(S.b).flatMap(x=>x?x.at:[]));
+ $('score').innerHTML=`You got <b>${s}</b> out of 80!`;if(first===true&&s&&!still.matches){const t0=performance.now(),b=$('score').firstElementChild,me=S,f=t=>{if(S!==me)return;const k=Math.min(1,Math.max(0,t-t0)/650);b.textContent=Math.round(s*k/10)*10;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{if(S===me)b.textContent=s},900)}$('nameIn').value=me.name;$('nameIn').hidden=!!me.name;$('verdict').textContent=s===80?'Perfect. Frame it.':s>=50?'Best in show':s>=40?'Blue ribbon':s>=30?'Beautiful work':s>=20?'Warm and cozy':s>=10?'A good start':'A fresh quilt tomorrow';
+ $('mine').innerHTML=S.b.map((c,i)=>patch(c,hit.has(i)?'hit':'off')).join('');[...$('mine').children].forEach((e,i)=>e.style.setProperty('--n',i));$('mineW').innerHTML=list(S.b)||'No words this time.';$('again').textContent=S.daily?'Practice':'Another one';
  $('shareBox').hidden=true;$('share').textContent='Share Patchword';$('endBoard').hidden=$('remind').hidden=!S.daily;if(S.daily){boards();sync()}
- if(!S.daily)$('endBoard').hidden=true;$('perfect').hidden=s===80;$('perfQ').hidden=true;$('reveal').hidden=false;const p=[...Q[0]];$('perf').innerHTML=p.map(c=>patch(c)).join('');$('perfW').textContent=list(p);
+ if(!S.daily)$('endBoard').hidden=true;$('perfect').hidden=s===80;$('perfQ').hidden=true;$('reveal').hidden=false;const p=[...Q[0]];$('perf').innerHTML=p.map(c=>patch(c)).join('');$('perfW').innerHTML=list(p);
  const v=Object.values(hist);$('stats').innerHTML=[[v.length,'Played'],[streak(),'Streak'],[v.length?Math.max(...v):0,'Best'],[v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0,'Average']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');tick()}
-function tick(){const d=new Date(),s=Math.ceil((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/6e4);$('next').textContent=`New letters in ${s/60|0}h ${s%60}m`}
+const wait=()=>{const d=new Date(),s=Math.ceil((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/6e4);return`New letters in ${s>59?(s/60|0)+'h ':''}${s%60}m`};
+function tick(){$('next').textContent=wait()}
 setInterval(()=>{if(!$('end').hidden)tick()},2e4);
-$('frame').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)place(+b.dataset.i)});
+$('frame').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)place(+b.dataset.i,e.detail===0)});
+$('frame').addEventListener('keydown',e=>{const d={ArrowUp:-4,ArrowDown:4,ArrowLeft:-1,ArrowRight:1}[e.key],b=e.target.closest('[data-i]');if(!d||!b)return;e.preventDefault();for(let i=+b.dataset.i+d;i>=0&&i<16;i+=d){const t=cell(i).querySelector('.e');if(t)return t.focus()}});
 $('go').onclick=()=>start(true);$('prac').onclick=$('again').onclick=()=>start(false);$('back').onclick=$('homeB').onclick=home;
 $('reveal').onclick=()=>{$('perfQ').hidden=false;$('reveal').hidden=true};
-const sl=()=>$('snd').textContent=sound?'Sound on':'Sound off';$('snd').onclick=()=>{sound=!sound;put('patchword-snd',sound);sl()};sl();
+const sl=()=>{$('snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path d="${sound?'M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11':'M16 9.500l5 5M21 9.500l-5 5'}"/></svg>`;$('snd').setAttribute('aria-label',sound?'Turn sound off':'Turn sound on')};$('snd').onclick=()=>{sound=!sound;put('patchword-snd',sound);sl()};sl();
 $('share').onclick=async()=>{const v=tidy($('nameIn').value);if(v&&v!==me.name){me.name=v;put('patchword-me',me);$('nameIn').hidden=true;boards()}
  const text=share(),b=$('share');
  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}
@@ -226,6 +250,7 @@ $('times').innerHTML=[['8am','08','8 am'],['noon','12','Noon'],['8pm','20','8 pm
 addEventListener('hashchange',()=>{openLink();if(!$('home').hidden)home();else boards()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden&&$('play').hidden)sync()},30000);
 $('hero').innerHTML=[...'0123450'+'1PATCH2'+'3WORD♥4'+'4501230'].map((c,i)=>/\d/.test(c)?`<div class="p f${c}"></div>`:`<div class="p f${(i*5+2)%6}"><b>${c}</b></div>`).join('');
+$('eg').innerHTML=[...'love'].map(c=>patch(c)).join('')+'<span>+10</span>';
 /* a quilt finished under the old scoring is rescored, so the score screen and the board agree */
 {const d=get('patchword-day',null);if(d?.k>15&&d.n in hist){hist[d.n]=total(d.b);put('patchword-hist',hist)}}
 openLink();home();
