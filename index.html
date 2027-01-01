@@ -147,7 +147,7 @@ main{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translate
 <div id="stats"></div><p id="next"></p>
 </main>
 
-<script src="words.js"></script>
+<script src="words.js?v=2"></script>
 <script src="quilts.js"></script>
 <script>
 {
@@ -244,14 +244,15 @@ function hand(){const q=Q[1].slice(S.k);$('nowBox').innerHTML=q[0]?patch(q[0],'n
  for(const e of document.querySelectorAll('#frame .e'))e.dataset.c=(q[0]??'').toUpperCase()}
 const mark=()=>{const hit=new Set(read(S.b).flatMap(x=>x?x.at:[]));for(let i=0;i<16;i++)cell(i).firstChild.classList.toggle('hit',hit.has(i))};
 function draw(news){$('frame').innerHTML='<div></div>'.repeat(16);for(let i=0;i<16;i++)fill(i);mark();hand();$('pts').textContent=total(S.b);$('which').textContent=S.daily?'Quilt '+S.n:'Practice';$('news').textContent=news}
-const CH=['Nice.','Lovely.','Sweet.','Look at you.'];let lastTap=0;
+/* these score like any word, but skip the 'Lovely.' */
+const GRIM=new Set(['dead','died','dies','kill','guns','hell','damn','gash']);const CH=['Nice.','Lovely.','Sweet.','Look at you.'];let lastTap=0;
 function place(i,key){if(!S||S.k>15||S.b[i]||performance.now()-lastTap<140)return;lastTap=performance.now();
  const box=e=>e?.getBoundingClientRect(),nx=$('nexts').children,was=[box($('nowBox').firstChild),box(nx[0]),box(nx[1])],old=read(S.b);
  S.b[i]=Q[1][S.k++];const now=read(S.b),fresh=now.map((x,j)=>x&&!old[j]?j:-1).filter(j=>j>=0);save();
  fill(i);hand();mark();from(cell(i).firstChild,was[0],240);from($('nowBox').firstChild,was[1],260);from(nx[0],was[2],260);
  if(nx[1]&&!still.matches)nx[1].animate([{opacity:0,transform:'translateX(20px)'},{}],{duration:260});
  tone(300+S.k*9,.1,.1);buzz(fresh.length>0);
- $('news').textContent=fresh.length?fresh.map(j=>now[j].w.toUpperCase()).join(' and ')+'! '+CH[S.k%4]:'';
+ $('news').textContent=fresh.length?fresh.map(j=>now[j].w.toUpperCase()).join(' and ')+'! '+(fresh.some(j=>GRIM.has(now[j].w))?'':CH[S.k%4]):'';
  if(fresh.length){$('pts').textContent=total(S.b);$('pts').className='';void $('pts').offsetWidth;$('pts').className='up';const seen=new Set();
   fresh.forEach((j,k)=>{const f=SCALE[Math.min(7,now.filter(Boolean).length-fresh.length+k)];bell(f,.2+k*.28);bell(f*1.5,.33+k*.28,.13);
    now[j].at.forEach((c,n)=>{if(seen.has(c))return;seen.add(c);const d=cell(c);d.classList.remove('glow');void d.offsetWidth;d.style.setProperty('--d',180+n*90+'ms');d.classList.add('glow');clearTimeout(d.t);d.t=setTimeout(()=>d.classList.remove('glow'),1500+n*90)});
