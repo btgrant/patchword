@@ -73,7 +73,7 @@ main{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translate
 <details id="rules"><summary>How to play</summary>
 <div class="eg" id="eg" aria-hidden="true"></div>
 <ul class="how">
-<li><b>Tap a square</b> to sew in the letter you're holding. It stays where you put it.</li>
+<li><b>Tap a square</b>, or drag the letter to it. It stays where you put it.</li>
 <li><b>Spell across and down.</b> Each four-letter word scores 10. Shorter words don't count.</li>
 <li><b>Everyone gets the same letters.</b> See who sews the best quilt.</li>
 </ul></details>
@@ -87,10 +87,11 @@ main{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translate
 .bar div{line-height:1}#pts{display:inline-block;font:400 38px/1 Caprasimo,Georgia,serif}#pts.up{animation:up .5s}@keyframes up{35%{transform:scale(1.35);color:var(--hot)}}
 #which{display:block;font-size:14px;font-weight:800;margin-top:3px}
 #hand{display:grid;grid-template-columns:1fr 92px 1fr;align-items:end;gap:14px;min-height:92px}
-#hand .p{width:50px;font-size:23px;box-shadow:0 3px 0 #40173c2e}#hand .now{width:92px;font-size:43px;box-shadow:0 6px 0 #40173c2e}
+#hand .p{width:50px;font-size:23px;box-shadow:0 3px 0 #40173c2e}#hand .now{width:92px;font-size:43px;box-shadow:0 6px 0 #40173c2e;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#hand .now.held{cursor:grabbing;z-index:20;box-shadow:0 16px 18px #40173c55}
+#frame .over .e{background:#ffe14d;border:3px solid var(--ink)}
 #left{font-weight:800;font-size:16px;text-align:right;line-height:1.1}#left b{display:block;font:400 26px/1 Caprasimo,Georgia,serif}
 #nexts{display:flex;gap:7px}#nexts .p+.p{width:42px;font-size:19px;align-self:end;opacity:.75}
-#frame{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-self:center;width:min(100%,max(270px,calc(100vh - 236px)));width:min(100%,max(270px,calc(100dvh - 236px)));background:#fff3d1;padding:5px;border-radius:9px;box-shadow:0 9px 0 #40173c22;margin-block:auto;font-size:clamp(28px,9.4vw,42px)}
+#frame{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-self:center;width:min(100%,max(244px,calc(100vh - 314px)));width:min(100%,max(244px,calc(100dvh - 314px)));background:#fff3d1;padding:5px;border-radius:9px;box-shadow:0 9px 0 #40173c22;margin-block:auto;font-size:clamp(28px,9.4vw,42px)}
 #frame>div{position:relative;aspect-ratio:1}#frame .p{width:100%}
 #frame .e{position:absolute;inset:0;min-height:0;width:100%;padding:0;background:var(--soft);border:2px dashed #d9a648;border-radius:5px;box-shadow:none;transition:background .12s,transform .08s;color:var(--ink)}
 #frame>div:active .e{background:#ffe08a;transform:scale(.94)}
@@ -105,10 +106,12 @@ main{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translate
 @media (prefers-reduced-motion:reduce){#frame .glow b{background:#ffe14d}}
 #frame .plus{position:absolute;z-index:5;aspect-ratio:auto;translate:-50% -50%;font:400 30px/1 Caprasimo,Georgia,serif;color:#fff;background:var(--hot);border-radius:99px;padding:8px 14px;pointer-events:none;opacity:0;animation:plus 1.15s ease-out .35s}
 @keyframes plus{0%{opacity:0;transform:translateY(10px) scale(.5)}20%{opacity:1;transform:scale(1.12)}32%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-34px)}}
+#tip{text-align:center;font-size:16px;line-height:1.35;font-weight:600}#tip b{font-weight:900}
 #news{min-height:30px;text-align:center;font-weight:800;font-size:20px;margin-top:4px}
 </style>
 <main id="play" hidden>
 <div class="bar"><button id="back" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><span id="pts" aria-live="polite">0</span><span id="which"></span></div><button id="snd"></button></div>
+<p id="tip"><b>Tap a square</b> or <b>drag the letter</b> to it.<br>Make four-letter words across and down.</p>
 <div id="hand"><div id="left"></div><div id="nowBox"></div><div id="nexts"></div></div>
 <div id="frame"></div>
 <p id="news" role="status"></p>
@@ -225,7 +228,7 @@ const n=dayNo(),d=get('patchword-day',null);$('go').textContent=n in hist?"See t
  const k=streak();$('homeStat').textContent=(n in hist?wait():'Quilt '+n)+(k>1?` · ${k}-day streak`:'');$('rules').open=!Object.keys(hist).length;view('home')}
 function start(daily){const n=dayNo(),d=daily&&get('patchword-day',null);
  S=d&&d.n===n?d:{daily,n,i:daily?((n-1)%DAYS+DAYS)%DAYS:DAYS+pn++%(QUILTS.length-DAYS),b:Array(16).fill(null),k:0};if(!daily)put('patchword-prac',pn);
- Q=QUILTS[S.i];if(S.k>15)return end();view('play');draw(S.k?'Welcome back.':'Tap any square to start.')}
+ Q=QUILTS[S.i];if(S.k>15)return end();view('play');draw(S.k?'Welcome back.':'')}
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 /* slide an element in from where another one was */
 const from=(el,a,ms,ease='cubic-bezier(.3,1.25,.5,1)')=>{if(!el||!a||still.matches)return;const b=el.getBoundingClientRect();if(!b.width)return;
@@ -271,6 +274,22 @@ function end(first){view('end');const s=total(S.b),hit=new Set(read(S.b).flatMap
 const wait=()=>{const d=new Date(),s=Math.ceil((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/6e4);return`New letters in ${s>59?(s/60|0)+'h ':''}${s%60}m`};
 function tick(){$('next').textContent=wait()}
 setInterval(()=>{if(!$('end').hidden)tick()},2e4);
+/* ---------- drag the held letter to a square ----------
+   On touch the letter floats above the finger so it can be seen. It lands on the square under the letter's middle. */
+let drag=null;
+const aim=()=>{const p=drag.el.getBoundingClientRect(),x=p.left+p.width/2,y=p.top+p.height/2,f=$('frame').getBoundingClientRect();
+ if(x<f.left-12||x>f.right+12||y<f.top-12||y>f.bottom+12)return-1;const c=Math.min(3,Math.max(0,(x-f.left)/f.width*4|0)),w=Math.min(3,Math.max(0,(y-f.top)/f.height*4|0)),i=w*4+c;return S.b[i]?-1:i};
+const over=i=>{for(let k=0;k<16;k++)cell(k)?.classList.toggle('over',k===i)};
+const shift=e=>{const d=drag,dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.on){if(Math.hypot(dx,dy)<6)return;d.on=true;d.el.classList.add('held')}
+ d.el.style.transform=`translate(${dx}px,${dy-d.lift}px) scale(${d.k})`;over(aim())};
+function drop(e,cancel){if(!drag||e.pointerId!==drag.id)return;const d=drag;if(d.on&&!cancel)shift(e);const i=d.on&&!cancel?aim():-1;drag=null;over(-1);
+ if(i>=0)place(i);if(!d.el.isConnected||!d.on)return;
+ const a=d.el.getBoundingClientRect();d.el.style.transform='';d.el.classList.remove('held');from(d.el,a,260)}
+$('nowBox').addEventListener('pointerdown',e=>{const el=e.target.closest('.now');if(!el||drag||!S||S.k>15||e.button)return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}
+ for(const a of el.getAnimations())a.finish();
+ drag={el,id:e.pointerId,x:e.clientX,y:e.clientY,on:false,lift:e.pointerType==='touch'?46:0,k:Math.min(1,cell(0).offsetWidth/el.offsetWidth)}});
+addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id)shift(e)});
+addEventListener('pointerup',e=>drop(e));addEventListener('pointercancel',e=>drop(e,true));
 $('frame').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,key=e.detail===0;
  // let the switch finish its tick before its square is replaced
  b.matches('.tap')?setTimeout(()=>place(i)):place(i,key)});
