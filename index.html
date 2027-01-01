@@ -162,7 +162,13 @@ function read(b){return LINES.map(l=>{const t=l.map(i=>b[i]||'.').join('');
 const total=b=>read(b).reduce((a,x)=>a+(x?x.v:0),0);
 const fab=c=>'f'+(c.charCodeAt()*7+1)%6,patch=(c,k='')=>`<div class="p ${fab(c)} ${k}"><b>${c.toUpperCase()}</b></div>`;
 /* ---------- sound ---------- all made in the browser, no audio files */
-let ac,bus;const audio=()=>{if(!ac){ac=new AudioContext();bus=ac.createDynamicsCompressor();bus.threshold.value=-14;bus.ratio.value=5;bus.connect(ac.destination)}ac.resume?.()?.catch(()=>{});return ac.currentTime};
+let ac,bus;
+function audio(){if(!ac||ac.state==='closed'){ac=new (window.AudioContext||window.webkitAudioContext)();bus=ac.createDynamicsCompressor();bus.threshold.value=-14;bus.ratio.value=5;const out=ac.createGain();out.gain.value=.78;bus.connect(out).connect(ac.destination)}
+ if(ac.state!=='running')ac.resume?.()?.catch(()=>{});return ac.currentTime}
+/* Phones only let sound start during a real tap, and can stop it after a call or an app switch: wake it on every tap. */
+for(const e of['touchend','click','keydown'])addEventListener(e,()=>{if(!sound||ac?.state==='running')return;try{audio();const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start()}catch{}},{capture:true,passive:true});
+/* iPhones in silent mode mute the game, as they should, until the player turns sound on with the speaker button. */
+const loud=()=>{try{if(navigator.audioSession)navigator.audioSession.type=sound&&get('patchword-loud',false)?'playback':'ambient'}catch{}};loud();
 const snd=f=>{if(sound)try{f(audio())}catch{}};
 const env=(t,v,d,a=.005)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(bus);return g};
 const osc=(type,f,t,d,out)=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.connect(out);o.start(t);o.stop(t+d);return o};
@@ -268,9 +274,9 @@ $('frame').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(
  // let the switch finish its tick before its square is replaced
  b.matches('.tap')?setTimeout(()=>place(i)):place(i,key)});
 $('frame').addEventListener('keydown',e=>{const d={ArrowUp:-4,ArrowDown:4,ArrowLeft:-1,ArrowRight:1}[e.key],b=e.target.closest('[data-i]');if(!d||!b)return;e.preventDefault();for(let i=+b.dataset.i+d;i>=0&&i<16;i+=d){const t=cell(i).querySelector('.e');if(t)return t.focus()}});
-$('go').onclick=()=>start(true);$('prac').onclick=$('again').onclick=()=>start(false);$('back').onclick=$('homeB').onclick=home;
+$('go').onclick=()=>{bell(784,.03,.14);start(true)};$('prac').onclick=$('again').onclick=()=>{bell(784,.03,.14);start(false)};$('back').onclick=$('homeB').onclick=home;
 $('reveal').onclick=()=>{$('perfQ').hidden=false;$('reveal').hidden=true};
-const sl=()=>{$('snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path d="${sound?'M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11':'M16 9.500l5 5M21 9.500l-5 5'}"/></svg>`;$('snd').setAttribute('aria-label',sound?'Turn sound off':'Turn sound on')};$('snd').onclick=()=>{sound=!sound;put('patchword-snd',sound);sl()};sl();
+const sl=()=>{$('snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path d="${sound?'M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11':'M16 9.500l5 5M21 9.500l-5 5'}"/></svg>`;$('snd').setAttribute('aria-label',sound?'Turn sound off':'Turn sound on')};$('snd').onclick=()=>{sound=!sound;put('patchword-snd',sound);if(sound)put('patchword-loud',true);loud();sl();bell(784,.05);bell(1175,.18,.13);if(S)$('news').textContent=sound?'Sound on':'Sound off'};sl();
 $('share').onclick=async()=>{swish();const v=tidy($('nameIn').value);if(v&&v!==me.name){me.name=v;put('patchword-me',me);$('nameIn').hidden=true;boards()}
  const text=share(),b=$('share');
  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({text})}catch(e){if(e.name==='AbortError')return}
