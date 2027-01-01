@@ -161,7 +161,7 @@ function read(b){return LINES.map(l=>{const t=l.map(i=>b[i]||'.').join('');
  return WORDS.has(t)?{w:t,v:10,at:l}:null})}
 const total=b=>read(b).reduce((a,x)=>a+(x?x.v:0),0);
 const fab=c=>'f'+(c.charCodeAt()*7+1)%6,patch=(c,k='')=>`<div class="p ${fab(c)} ${k}"><b>${c.toUpperCase()}</b></div>`;
-/* ---------- sound ---------- all made in the browser, no audio files */
+/* ---------- sound ---------- the bells are made in the browser; the crowd is a recording */
 let ac,bus;
 function audio(){if(!ac||ac.state==='closed'){ac=new (window.AudioContext||window.webkitAudioContext)();bus=ac.createDynamicsCompressor();bus.threshold.value=-14;bus.ratio.value=5;const out=ac.createGain();out.gain.value=.78;bus.connect(out).connect(ac.destination)}
  if(ac.state!=='running')ac.resume?.()?.catch(()=>{});return ac.currentTime}
@@ -178,14 +178,14 @@ const bell=(f,t=0,v=.2,d=1.7)=>snd(n=>[[1,1,1],[2,.45,.7],[2.76,.24,.42],[5.4,.1
 const SCALE=[523,587,659,784,880,1047,1175,1319];
 const hiss=(sec,shape)=>{const b=ac.createBuffer(1,Math.ceil(sec*ac.sampleRate),ac.sampleRate),d=b.getChannelData(0);shape(d,ac.sampleRate);return b};
 const through=(b,t,f,q,out)=>{const s=ac.createBufferSource(),p=ac.createBiquadFilter();s.buffer=b;p.type='bandpass';p.frequency.value=f;p.Q.value=q;s.connect(p).connect(out);s.start(t);return p};
-/* the crowd: clapping, a roar and voices, all growing with the score */
-function cheer(score,wait=.35){if(!score){bell(392,wait,.12);bell(330,wait+.28,.12);return}
- snd(n=>{const x=score/80,t=n+wait,d=1.4+2.8*x,swell=(v,a)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+d*.5);g.gain.linearRampToValueAtTime(.0001,t+d);g.connect(bus);return g};
-  const claps=hiss(d,(b,sr)=>{for(let k=0,c=16+Math.round(x*x*230);k<c;k++){const at=Math.random()*(b.length-sr*.06)|0,a=.35+Math.random()*.65;for(let i=0;i<sr*.05;i++)b[at+i]+=(Math.random()*2-1)*a*Math.exp(-i/(sr*.008))}});
-  through(claps,t,1500,.6,swell(.75+.35*x,.12));
-  if(x>.2){const roar=hiss(d,b=>{let p=0;for(let i=0;i<b.length;i++){p=.97*p+.03*(Math.random()*2-1);b[i]=p*5+(Math.random()*2-1)*.25}});through(roar,t,850,.7,swell(.75*x*x,.45));through(roar,t,2100,1.1,swell(.3*x*x,.6))}
-  for(let k=0,c=Math.round(x*x*16);k<c;k++){const at=t+.1+Math.random()*d*.45,l=.6+Math.random()*.8,f=230+Math.random()*300,p=ac.createBiquadFilter();p.type='bandpass';p.frequency.value=800+Math.random()*700;p.Q.value=3;p.connect(env(at,.05+.05*x,l,.12));const o=osc('sawtooth',f,at,l,p);o.frequency.linearRampToValueAtTime(f*1.45,at+l*.35);o.frequency.linearRampToValueAtTime(f*1.1,at+l)}
-  if(x>=.6)for(const at of[.5,1.25]){const o=osc('sine',1700,t+at,.5,env(t+at,.035,.5,.05));o.frequency.linearRampToValueAtTime(2700,t+at+.2);o.frequency.linearRampToValueAtTime(2000,t+at+.5)}})}
+/* the crowd: a real recording (sounds/cheer.mp3, see README). Better scores are louder, longer and add more people. */
+let crowd=null;const crowdFile=fetch('sounds/cheer.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null);
+async function cheer(score,wait=.35){if(!sound)return;if(!score){bell(392,wait,.12);bell(330,wait+.28,.12);return}
+ try{audio();const f=await crowdFile;crowd??=f&&await ac.decodeAudioData(f.slice(0))}catch{}
+ if(!crowd)return;const x=score/80;
+ // [when people join in, pitch, volume, left or right, lowest score that hears them]
+ snd(n=>[[0,1,1,0,0],[.16,.93,.8,-.6,30],[.3,1.07,.75,.6,40],[.75,.97,.8,-.35,50],[1.15,1.04,.8,.4,60],[1.6,.91,.75,-.7,70],[1.9,1.1,.75,.7,80]].forEach(([at,rate,v,side,min])=>{if(score<min)return;
+  const b=ac.createBufferSource(),g=ac.createGain();b.buffer=crowd;b.playbackRate.value=rate;g.gain.value=v*(.24+.46*x);let o=b.connect(g);if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=side;o=o.connect(p)}o.connect(bus);b.start(n+wait+at)}))}
 /* sharing: a soft whoosh up into three bells */
 function swish(){snd(n=>{const p=through(hiss(.45,b=>{for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}),n,500,1.2,env(n,.22,.45,.2));p.frequency.exponentialRampToValueAtTime(4200,n+.4)});[784,1047,1319].forEach((f,i)=>bell(f,.2+i*.1,.16,1.3))}
 /* a name for every score */
